@@ -1,0 +1,33 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datos (se descargan con script; no se versionan por tamaño y licencia)
+data/
+
+# Resultados generados (modelos y salidas pesadas)
+outputs/checkpoints/
+*.pt
+*.pth
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Secretos
+.env
+*.key
