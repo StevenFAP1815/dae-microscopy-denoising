@@ -6,6 +6,8 @@ El proyecto avanza por **etapas** divididas en **subetapas**. Cada subetapa term
 
 Convención de commits: `tipo(etapa): descripción`, por ejemplo `feat(data): división train/val/test por campo de visión`.
 
+**Flujo de Git:** cada subetapa se desarrolla en una rama (`stage-N/nombre`) y se integra en `main` mediante un pull request con *squash*, de modo que en `main` queda un commit por subetapa. Desde la primera subetapa con tests, GitHub Actions ejecuta `pytest` en cada pull request.
+
 ---
 
 ## Etapa 0. Fundación del repositorio
@@ -13,7 +15,7 @@ Convención de commits: `tipo(etapa): descripción`, por ejemplo `feat(data): di
 | # | Subetapa | Criterio de aceptación | Estado |
 |---|---|---|---|
 | 0.1 | README, hoja de ruta, `.gitignore` y licencia | Repositorio público creado con el primer commit | ✅ |
-| 0.2 | Registro de decisiones (`docs/decisions.md`) | Dataset, entorno, tipos y niveles de ruido justificados | ⬜ |
+| 0.2 | Registro de decisiones (`docs/decisions.md`) | Dataset, entorno, uso del hardware, ruido y modelo justificados | ✅ |
 | 0.3 | Estructura de carpetas y dependencias fijadas (`requirements.txt`) | `pip install -r requirements.txt` funciona en Colab | ⬜ |
 | 0.4 | Notebook de arranque en Colab | Clona el repositorio, instala y detecta la GPU | ⬜ |
 
