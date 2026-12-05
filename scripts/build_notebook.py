@@ -82,15 +82,18 @@ else:
 !pip install -q -e . --no-deps
 """)
 code("""
-import json
+# Un kernel ya iniciado no ve los paquetes instalados en modo editable hasta reiniciarse;
+# añadir src/ a la ruta de búsqueda permite importar el paquete sin reiniciar.
 import sys
-from pathlib import Path
 
-sys.path.insert(0, "src")  # garantiza el import aunque el kernel no detecte la instalación
+sys.path.insert(0, "src")
+""")
+code("""
+import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import torch
 from IPython.display import Image, display
 
 from dae_microscopy import evaluate as ev
@@ -160,7 +163,7 @@ code("""
 rows = []
 for condition in config.noise_conditions:
     noisy = ev.make_noisy_set(splits.val.images, condition, seed=config.seed)
-    values = [ev.psnr(n.clip(0, 1), c) for n, c in zip(noisy, splits.val.images)]
+    values = [ev.psnr(n.clip(0, 1), c) for n, c in zip(noisy, splits.val.images, strict=True)]
     rows.append({"condition": condition.name, "psnr_mean": np.mean(values),
                  "psnr_std": np.std(values)})
 calibration = pd.DataFrame(rows)
