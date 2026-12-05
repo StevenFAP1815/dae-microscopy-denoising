@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dae-microscopy"
+version = "0.1.0"
+description = "Denoising Autoencoder convolucional para imágenes de microscopía de fluorescencia"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+# Cotas inferiores (no versiones exactas): el paquete debe instalarse sobre el
+# entorno preinstalado de Colab sin forzar descargas de varios GB (p. ej. torch).
+# Las versiones exactas del entorno local están en requirements.txt.
+dependencies = [
+    "torch>=2.1",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-image>=0.22",
+    "matplotlib>=3.8",
+    "pandas>=2.1",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "gdown>=5.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5", "nbformat>=5.9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# E/F: errores de estilo y de lógica; I: orden de imports; B: errores frecuentes;
+# UP: sintaxis moderna de Python; NPY: buenas prácticas de NumPy.
+select = ["E", "F", "I", "B", "UP", "NPY"]

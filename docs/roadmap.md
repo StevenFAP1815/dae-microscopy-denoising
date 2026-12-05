@@ -16,7 +16,7 @@ Convención de commits: `tipo(etapa): descripción`, por ejemplo `feat(data): di
 |---|---|---|---|
 | 0.1 | README, hoja de ruta, `.gitignore` y licencia | Repositorio público creado con el primer commit | ✅ |
 | 0.2 | Registro de decisiones (`docs/decisions.md`) | Dataset, entorno, uso del hardware, ruido y modelo justificados | ✅ |
-| 0.3 | Estructura de carpetas y dependencias fijadas (`requirements.txt`) | `pip install -r requirements.txt` funciona en Colab | ⬜ |
+| 0.3 | Estructura del paquete, dependencias fijadas, configuración tipada e integración continua | El paquete se instala; CI ejecuta lint y tests en cada pull request | ✅ |
 | 0.4 | Notebook de arranque en Colab | Clona el repositorio, instala y detecta la GPU | ⬜ |
 
 ## Etapa 1. Datos
