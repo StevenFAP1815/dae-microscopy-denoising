@@ -1,0 +1,10 @@
+{
+  "condition": "gaussian_0.1",
+  "steps": 4000,
+  "best_val_loss": 0.00046147732791723683,
+  "best_val_psnr": 33.35849630721072,
+  "parameters": 1964833,
+  "compression_ratio": 0.5,
+  "device": "cuda",
+  "amp": true
+}
