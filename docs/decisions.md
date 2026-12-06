@@ -133,7 +133,7 @@ En el caso de Poisson, la imagen ruidosa se obtiene como `Poisson(imagen × peak
 
 1. **La reducción espacial.** Con `depth` 3, el código latente tiene 1/8 de la resolución por lado. Reconstruir el detalle fino exige que el decodificador lo "invente" con interpolación bilineal y convoluciones, sin importar cuántos canales tenga el código.
 2. **La pérdida MSE**, que favorece salidas suavizadas (D6).
-3. **Un entrenamiento corto.** El PSNR de validación seguía subiendo entre los pasos 3000 y 4000 (de 0,1 a 0,7 dB), aunque la tasa de aprendizaje con decaimiento coseno ya estaba llegando a cero.
+3. **Un entrenamiento corto.** El PSNR de validación seguía subiendo entre los pasos 3000 y 4000 (de 0,07 a 0,66 dB, según la condición), aunque la tasa de aprendizaje con decaimiento coseno ya estaba llegando a cero.
 
 ---
 
