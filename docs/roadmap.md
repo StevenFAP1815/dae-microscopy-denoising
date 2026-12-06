@@ -41,7 +41,7 @@ Convención de commits: `tipo(ámbito): descripción`, por ejemplo `feat(data): 
 
 | # | Subetapa | Criterio de aceptación | Estado |
 |---|---|---|---|
-| 3.1 | Arquitectura del DAE convolucional | Tests: forma de salida, cuello de botella, flujo del gradiente | ⬜ |
+| 3.1 | Arquitectura del DAE convolucional | Tests: forma de salida, cuello de botella, flujo del gradiente | ✅ |
 | 3.2 | Prueba de cordura: sobreajustar un lote | La pérdida sobre un lote fijo cae por debajo del 10 % de la inicial | ⬜ |
 
 ## Etapa 4. Entrenamiento
