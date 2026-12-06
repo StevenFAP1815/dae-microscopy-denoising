@@ -65,7 +65,7 @@ Convención de commits: `tipo(ámbito): descripción`, por ejemplo `feat(data): 
 
 | # | Subetapa | Criterio de aceptación | Estado |
 |---|---|---|---|
-| 6.1 | Interpretación final en el notebook y el README | Sección de interpretación completa | ⬜ |
+| 6.1 | Interpretación final en el notebook y el README | Sección de interpretación completa | ✅ |
 | 6.2 | Informe | Siete secciones; figuras generadas por el código | ⬜ |
 | 6.3 | Presentación | Diez diapositivas como máximo, coherentes con el informe | ⬜ |
 | 6.4 | Verificación final | El notebook corre de cero en un entorno de Colab nuevo | ⬜ |

@@ -22,10 +22,35 @@ En microscopía de fluorescencia, subir la intensidad de la luz o el tiempo de e
 
 Se usa el dataset *Fluorescence Microscopy Denoising* (FMD; Zhang et al., 2019): 12 configuraciones de microscopio (confocal, dos fotones y campo amplio) y de muestra, con 20 campos de visión y 50 capturas por campo. La referencia limpia de cada campo es el promedio de sus 50 capturas. Los datos no se incluyen en el repositorio; se descargan con el propio código.
 
+## Resultados principales
+
+Las cifras son del campo de visión de prueba (12 imágenes de 512 × 512, una por configuración) y se obtuvieron en una GPU Tesla T4. Las tablas completas están en [`outputs/results/`](outputs/results/) y las figuras, en [`outputs/figures/`](outputs/figures/).
+
+| PSNR medio (dB) | Entrada ruidosa | Mejor filtro clásico | DAE |
+|---|---|---|---|
+| Gaussiano, σ = 0,05 | 26,8 | 34,8 | 34,8 |
+| Gaussiano, σ = 0,20 | 16,2 | 30,2 | **32,0** |
+| Poisson, peak = 50 | 27,1 | **35,2** | 34,6 |
+| Poisson, peak = 5 | 17,3 | 30,9 | **32,1** |
+| Ruido real, captura cruda | 27,0 | **33,0** | 32,5 |
+| Ruido real, promedio de 16 capturas | 39,4 | **40,8** | 34,5 |
+
+**Interpretación:**
+
+1. **El DAE aporta más cuanto peor es la señal.** Con ruido sintético fuerte supera al mejor filtro clásico ajustado por 1,2 a 1,9 dB de PSNR y por 0,03 a 0,08 de SSIM. Con ruido débil, empata o pierde por poco.
+2. **Su calidad tiene un techo de unos 34,5 dB.** Por mucho que mejore la entrada, la salida no lo supera: con el ruido real más débil (promedio de 16 capturas), el DAE deja la imagen peor que la entrada sin procesar. Los mapas de error muestran que la red elimina el ruido del fondo, pero suaviza la textura fina del interior de los núcleos.
+3. **El techo no se debe al número de canales del cuello de botella.** En la ablación se duplicaron (razón de compresión de 0,5 a 1,0) y el resultado no mejoró: varió entre −0,1 y −0,5 dB en las 11 condiciones. Las explicaciones que siguen abiertas son la reducción de la resolución espacial (factor 8 por lado), la tendencia del MSE a suavizar y un entrenamiento corto ([`docs/decisions.md`](docs/decisions.md), D8).
+4. **Entrenar con ruido fuerte generaliza mejor.** El modelo entrenado con σ = 0,20 mantiene entre 31,3 y 32,2 dB en las seis condiciones; los entrenados con poco ruido caen hasta unos 28 dB cuando el ruido es fuerte.
+5. **Con ruido real, el DAE entrenado solo con ruido simulado no supera en PSNR a un filtro gaussiano ajustado con datos reales.** Con la captura cruda, sí obtiene un SSIM mayor (0,846 frente a 0,825).
+6. **Es viable para procesar en lote:** tarda 19,7 ms por imagen de 512 × 512 en GPU y 1,3 s en CPU.
+
+**Uso recomendado:** como paso de limpieza para imágenes con poca luz (PSNR de entrada inferior a unos 30 dB). Con imágenes de buena calidad conviene no aplicarlo, porque suaviza detalle real.
+
 ## Estructura del repositorio
 
 ```
 ├── configs/default.yaml        # todos los hiperparámetros del experimento
+├── configs/ablation_latent64.yaml  # ablación: cuello de botella con razón 1,0
 ├── docs/
 │   ├── roadmap.md              # etapas y subetapas del proyecto
 │   └── decisions.md            # registro de decisiones técnicas justificadas
