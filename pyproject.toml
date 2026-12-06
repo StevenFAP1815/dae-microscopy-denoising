@@ -26,7 +26,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "ruff>=0.5", "nbformat>=5.9"]
+# ruff con versión exacta: sus reglas cambian entre versiones y el lint debe
+# dar el mismo resultado en local y en la CI.
+dev = ["pytest>=8.0", "ruff==0.17.6", "nbformat>=5.9"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -43,3 +45,8 @@ target-version = "py310"
 # E/F: errores de estilo y de lógica; I: orden de imports; B: errores frecuentes;
 # UP: sintaxis moderna de Python; NPY: buenas prácticas de NumPy.
 select = ["E", "F", "I", "B", "UP", "NPY"]
+
+[tool.ruff.lint.isort]
+# Declarar el paquete propio evita que el orden de imports dependa de cómo
+# detecte ruff los paquetes en cada entorno (local frente a CI).
+known-first-party = ["dae_microscopy"]
