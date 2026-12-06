@@ -171,6 +171,32 @@ def plot_metric_by_level(
     return _save(fig, path)
 
 
+def plot_ablation(table: pd.DataFrame, path: str | Path | None = None) -> plt.Figure:
+    """PSNR por condición para cada variante, con un panel por dominio (sintético y real).
+
+    Espera las columnas de pipeline.ablation_table: domain, condition, variant, psnr_mean.
+    Se usan líneas (no barras) porque lo que interesa es la forma de la curva:
+    si una variante se estanca cuando la entrada mejora.
+    """
+    domains = list(dict.fromkeys(table["domain"]))
+    fig, axes = plt.subplots(1, len(domains), figsize=(6.5 * len(domains), 4.8), squeeze=False)
+    for ax, domain in zip(axes[0], domains, strict=True):
+        subset = table[table["domain"] == domain]
+        conditions = list(dict.fromkeys(subset["condition"]))
+        for variant, rows in subset.groupby("variant", sort=False):
+            rows = rows.set_index("condition").loc[conditions]
+            ax.errorbar(range(len(conditions)), rows["psnr_mean"], yerr=rows["psnr_std"],
+                        marker="o", capsize=3, label=variant)
+        ax.set_xticks(range(len(conditions)), conditions, rotation=25, ha="right")
+        ax.set_ylabel("PSNR (dB)")
+        ax.set_title(f"Ruido {domain}")
+        ax.grid(alpha=0.3)
+        ax.legend(fontsize=9)
+    fig.suptitle("Ablación: tamaño del cuello de botella")
+    fig.tight_layout()
+    return _save(fig, path)
+
+
 def plot_generalization_matrix(
     matrix: pd.DataFrame, title: str, path: str | Path | None = None
 ) -> plt.Figure:

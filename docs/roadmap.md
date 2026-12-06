@@ -59,6 +59,7 @@ Convención de commits: `tipo(ámbito): descripción`, por ejemplo `feat(data): 
 | 5.2 | Pipeline de evaluación y figuras | Test de integración del pipeline completo | ✅ |
 | 5.3 | Ejecución de la evaluación: tabla principal, generalización y ruido real | CSV con media ± desviación estándar en `outputs/results/` | ✅ |
 | 5.4 | Análisis cualitativo: ejemplos, mapas de error y fallos | Figuras finales en `outputs/figures/` | ✅ |
+| 5.5 | Ablación: tamaño del cuello de botella, con razón de compresión 0,5 frente a 1,0 (D8) | Tabla y figura comparativas en `outputs/ablation_latent64/` | 🟡 |
 
 ## Etapa 6. Comunicación de resultados
 

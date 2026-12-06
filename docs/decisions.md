@@ -117,6 +117,18 @@ En el caso de Poisson, la imagen ruidosa se obtiene como `Poisson(imagen × peak
 
 ---
 
+## D8. Ablación: tamaño del cuello de botella
+
+**Contexto.** En la evaluación (subetapa 5.3), el PSNR del DAE se estanca en unos 34,5 dB aunque la entrada mejore: con el ruido real más débil (promedio de 16 capturas) la salida queda por debajo de la propia entrada (34,5 frente a 39,4 dB). Los mapas de error (subetapa 5.4) muestran que el error se concentra en la textura fina del interior de los núcleos. La hipótesis es que el cuello de botella, con razón de compresión 0,5, descarta ese detalle.
+
+**Decisión.** Repetir el entrenamiento y la evaluación completos cambiando **un único factor**: `latent_channels` pasa de 32 a 64, es decir, la razón de compresión pasa de 0,5 a 1,0 (`configs/ablation_latent64.yaml`). El resto de la configuración, las semillas y la división de los datos no cambian, de modo que cualquier diferencia se atribuye al tamaño del cuello de botella.
+
+**Por qué 64 y no más.** Con una razón de compresión mayor que 1, el código latente tendría más valores que la imagen y el modelo dejaría de ser un autoencoder con cuello de botella (subcompleto), que es el objeto del proyecto (D6). 1,0 es el máximo que conserva esa condición.
+
+**Cómo se interpreta.** Si el techo sube, se confirma que la compresión limita la fidelidad. Si no sube, se descarta la hipótesis y la causa hay que buscarla en otra parte, por ejemplo en la duración del entrenamiento o en la pérdida MSE.
+
+---
+
 ## Referencias del registro
 
 - Kapoor, S. y Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. *Patterns*, 4(9), 100804.

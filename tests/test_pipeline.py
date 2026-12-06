@@ -11,6 +11,7 @@ import pandas as pd
 import torch
 
 from dae_microscopy import pipeline as pl
+from dae_microscopy import visualize as vz
 from dae_microscopy.config import (
     DataConfig,
     EvalConfig,
@@ -18,6 +19,7 @@ from dae_microscopy.config import (
     ModelConfig,
     NoiseCondition,
     TrainConfig,
+    load_config,
 )
 from tests.conftest import FAKE_TYPES
 
@@ -53,3 +55,26 @@ def test_full_pipeline_runs_end_to_end(fake_fmd_root: Path, tmp_path: Path) -> N
     history_mtime = (runs / "gaussian_0.1" / "history.csv").stat().st_mtime
     pl.run_training(config, splits, device, runs)
     assert (runs / "gaussian_0.1" / "history.csv").stat().st_mtime == history_mtime
+
+    # Ablación: la tabla combina variantes a partir de los resultados ya guardados.
+    table = pl.ablation_table({"L4": results, "L4 copia": results})
+    assert list(table.columns) == pl.ABLATION_COLUMNS
+    assert set(table["variant"]) == {"DAE L4", "DAE L4 copia", pl.GAUSSIAN_LABEL}
+    assert set(table["domain"]) == {"sintético", "real"}
+    # Sintético: 2 condiciones × 3 variantes; real: 2 niveles de promediado × 3 variantes.
+    assert len(table) == 2 * 3 + 2 * 3
+    vz.plot_ablation(table, figures / "10_ablation.png")
+    assert (figures / "10_ablation.png").exists()
+
+
+def test_ablation_config_changes_only_the_bottleneck() -> None:
+    """La ablación es válida solo si cambia un único factor respecto a la configuración base."""
+    configs_dir = Path(__file__).resolve().parents[1] / "configs"
+    base = load_config(configs_dir / "default.yaml").to_dict()
+    ablation = load_config(configs_dir / "ablation_latent64.yaml").to_dict()
+    assert ablation["model"]["latent_channels"] == 64
+    assert ablation["output_dir"] != base["output_dir"]  # no pisa los resultados base
+    for config in (base, ablation):
+        config["model"].pop("latent_channels")
+        config.pop("output_dir")
+    assert ablation == base
