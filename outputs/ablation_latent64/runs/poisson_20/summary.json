@@ -1,0 +1,10 @@
+{
+  "condition": "poisson_20",
+  "steps": 4000,
+  "best_val_loss": 0.0005030407119193114,
+  "best_val_psnr": 32.98396865348823,
+  "parameters": 1981249,
+  "compression_ratio": 1.0,
+  "device": "cuda",
+  "amp": true
+}

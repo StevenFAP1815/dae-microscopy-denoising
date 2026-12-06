@@ -1,0 +1,6 @@
+gaussian_sigma,median_size,domain,test_condition
+1.0,5,real,real_raw
+1.0,3,real,real_avg2
+0.75,3,real,real_avg4
+0.5,3,real,real_avg8
+0.5,3,real,real_avg16

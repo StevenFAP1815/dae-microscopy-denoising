@@ -1,0 +1,649 @@
+method,train_condition,domain,test_condition,image_index,image_type,psnr,ssim
+Ruidosa (sin procesar),-,sintético,gaussian_0.05,0,Confocal_BPAE_B,27.97076238292728,0.4289501740449842
+Ruidosa (sin procesar),-,sintético,gaussian_0.05,1,Confocal_BPAE_G,26.614942207614753,0.5540652587804041
+Ruidosa (sin procesar),-,sintético,gaussian_0.05,2,Confocal_BPAE_R,27.796931141644585,0.48397498238361447
+Ruidosa (sin procesar),-,sintético,gaussian_0.05,3,Confocal_FISH,27.282649896851197,0.5010252795061186
+Ruidosa (sin procesar),-,sintético,gaussian_0.05,4,Confocal_MICE,27.27209200596611,0.4529683046594301
+Ruidosa (sin procesar),-,sintético,gaussian_0.05,5,TwoPhoton_BPAE_B,26.497626747514367,0.38519020927643494
+Ruidosa (sin procesar),-,sintético,gaussian_0.05,6,TwoPhoton_BPAE_G,26.220769538726817,0.5132448435947491
+Ruidosa (sin procesar),-,sintético,gaussian_0.05,7,TwoPhoton_BPAE_R,27.191742015744367,0.4185329408612754
+Ruidosa (sin procesar),-,sintético,gaussian_0.05,8,TwoPhoton_MICE,26.22135482890534,0.373964444353226
+Ruidosa (sin procesar),-,sintético,gaussian_0.05,9,WideField_BPAE_B,26.081655284454076,0.34623482485585033
+Ruidosa (sin procesar),-,sintético,gaussian_0.05,10,WideField_BPAE_G,26.03571064429396,0.43080606905793795
+Ruidosa (sin procesar),-,sintético,gaussian_0.05,11,WideField_BPAE_R,26.245765421151795,0.3589118402011289
+Filtro gaussiano,-,sintético,gaussian_0.05,0,Confocal_BPAE_B,36.188324985564094,0.8991103236680179
+Filtro gaussiano,-,sintético,gaussian_0.05,1,Confocal_BPAE_G,30.756330464867553,0.7884564941697426
+Filtro gaussiano,-,sintético,gaussian_0.05,2,Confocal_BPAE_R,33.88509023709577,0.8471428456281679
+Filtro gaussiano,-,sintético,gaussian_0.05,3,Confocal_FISH,32.27466592116777,0.8734582350946316
+Filtro gaussiano,-,sintético,gaussian_0.05,4,Confocal_MICE,34.72478218381816,0.9134562059138823
+Filtro gaussiano,-,sintético,gaussian_0.05,5,TwoPhoton_BPAE_B,34.83929274710226,0.8947154640860198
+Filtro gaussiano,-,sintético,gaussian_0.05,6,TwoPhoton_BPAE_G,32.34442144579365,0.7852811899991979
+Filtro gaussiano,-,sintético,gaussian_0.05,7,TwoPhoton_BPAE_R,36.485228364220085,0.8695111590404839
+Filtro gaussiano,-,sintético,gaussian_0.05,8,TwoPhoton_MICE,32.50371891898022,0.8812627756438264
+Filtro gaussiano,-,sintético,gaussian_0.05,9,WideField_BPAE_B,38.593178673560644,0.9193649681372293
+Filtro gaussiano,-,sintético,gaussian_0.05,10,WideField_BPAE_G,36.46115836432618,0.8943468388336745
+Filtro gaussiano,-,sintético,gaussian_0.05,11,WideField_BPAE_R,38.573881445596626,0.9219427514442354
+Filtro de mediana,-,sintético,gaussian_0.05,0,Confocal_BPAE_B,35.32165835421538,0.8556859395429279
+Filtro de mediana,-,sintético,gaussian_0.05,1,Confocal_BPAE_G,30.0386704712512,0.7407089101260428
+Filtro de mediana,-,sintético,gaussian_0.05,2,Confocal_BPAE_R,32.84359493798078,0.8011316343099666
+Filtro de mediana,-,sintético,gaussian_0.05,3,Confocal_FISH,31.573191815212414,0.8342858602991855
+Filtro de mediana,-,sintético,gaussian_0.05,4,Confocal_MICE,34.149159368754994,0.8717067603908063
+Filtro de mediana,-,sintético,gaussian_0.05,5,TwoPhoton_BPAE_B,34.08007841774059,0.8504480986970825
+Filtro de mediana,-,sintético,gaussian_0.05,6,TwoPhoton_BPAE_G,31.38376365389959,0.7331170679326562
+Filtro de mediana,-,sintético,gaussian_0.05,7,TwoPhoton_BPAE_R,34.985890760029385,0.816581388423786
+Filtro de mediana,-,sintético,gaussian_0.05,8,TwoPhoton_MICE,32.553246787989195,0.8390541342933528
+Filtro de mediana,-,sintético,gaussian_0.05,9,WideField_BPAE_B,36.61557802860167,0.870543913147473
+Filtro de mediana,-,sintético,gaussian_0.05,10,WideField_BPAE_G,35.05397045513695,0.8523695673916698
+Filtro de mediana,-,sintético,gaussian_0.05,11,WideField_BPAE_R,36.63450333482773,0.8752974213589207
+DAE,gaussian_0.05,sintético,gaussian_0.05,0,Confocal_BPAE_B,36.13495363246877,0.9523512519537016
+DAE,gaussian_0.05,sintético,gaussian_0.05,1,Confocal_BPAE_G,29.779334904135617,0.7088376822825599
+DAE,gaussian_0.05,sintético,gaussian_0.05,2,Confocal_BPAE_R,32.61358156722263,0.8377585066869351
+DAE,gaussian_0.05,sintético,gaussian_0.05,3,Confocal_FISH,32.18037173907762,0.8909211608810085
+DAE,gaussian_0.05,sintético,gaussian_0.05,4,Confocal_MICE,34.628572758009206,0.9386070175742552
+DAE,gaussian_0.05,sintético,gaussian_0.05,5,TwoPhoton_BPAE_B,34.35643714129418,0.9241167687929547
+DAE,gaussian_0.05,sintético,gaussian_0.05,6,TwoPhoton_BPAE_G,30.94561124531372,0.6991236462466708
+DAE,gaussian_0.05,sintético,gaussian_0.05,7,TwoPhoton_BPAE_R,35.71918926548761,0.8505339288592902
+DAE,gaussian_0.05,sintético,gaussian_0.05,8,TwoPhoton_MICE,32.40256448052526,0.9053269682018669
+DAE,gaussian_0.05,sintético,gaussian_0.05,9,WideField_BPAE_B,38.94831784445767,0.9427975783348874
+DAE,gaussian_0.05,sintético,gaussian_0.05,10,WideField_BPAE_G,35.14360108982376,0.8551827588806865
+DAE,gaussian_0.05,sintético,gaussian_0.05,11,WideField_BPAE_R,39.140625967071905,0.9399004516003112
+DAE,gaussian_0.1,sintético,gaussian_0.05,0,Confocal_BPAE_B,35.99592142389133,0.9488478231800809
+DAE,gaussian_0.1,sintético,gaussian_0.05,1,Confocal_BPAE_G,29.372651656695027,0.6710622551897407
+DAE,gaussian_0.1,sintético,gaussian_0.05,2,Confocal_BPAE_R,31.782861366192012,0.7881533976617441
+DAE,gaussian_0.1,sintético,gaussian_0.05,3,Confocal_FISH,31.855273517143893,0.8753470215285813
+DAE,gaussian_0.1,sintético,gaussian_0.05,4,Confocal_MICE,34.28917088376621,0.9325223161010053
+DAE,gaussian_0.1,sintético,gaussian_0.05,5,TwoPhoton_BPAE_B,34.15753500884357,0.9227203153503248
+DAE,gaussian_0.1,sintético,gaussian_0.05,6,TwoPhoton_BPAE_G,30.25789505512304,0.6549379273499414
+DAE,gaussian_0.1,sintético,gaussian_0.05,7,TwoPhoton_BPAE_R,34.08077415636041,0.8069396540843254
+DAE,gaussian_0.1,sintético,gaussian_0.05,8,TwoPhoton_MICE,32.00141442569169,0.9011077973669978
+DAE,gaussian_0.1,sintético,gaussian_0.05,9,WideField_BPAE_B,37.78049331393082,0.9417816808667497
+DAE,gaussian_0.1,sintético,gaussian_0.05,10,WideField_BPAE_G,33.08259259328102,0.8186453772845921
+DAE,gaussian_0.1,sintético,gaussian_0.05,11,WideField_BPAE_R,36.880398904574974,0.9229698466487645
+DAE,gaussian_0.2,sintético,gaussian_0.05,0,Confocal_BPAE_B,34.6611811915478,0.9051478900099015
+DAE,gaussian_0.2,sintético,gaussian_0.05,1,Confocal_BPAE_G,27.818615215661445,0.590117340578038
+DAE,gaussian_0.2,sintético,gaussian_0.05,2,Confocal_BPAE_R,29.91119072216344,0.7347155024475628
+DAE,gaussian_0.2,sintético,gaussian_0.05,3,Confocal_FISH,30.213795649307215,0.8215605614374659
+DAE,gaussian_0.2,sintético,gaussian_0.05,4,Confocal_MICE,32.59613122070831,0.9042361087676216
+DAE,gaussian_0.2,sintético,gaussian_0.05,5,TwoPhoton_BPAE_B,32.68630329789926,0.9093091386330674
+DAE,gaussian_0.2,sintético,gaussian_0.05,6,TwoPhoton_BPAE_G,28.887500144658766,0.5938694572316546
+DAE,gaussian_0.2,sintético,gaussian_0.05,7,TwoPhoton_BPAE_R,32.929488351578414,0.7897191026311577
+DAE,gaussian_0.2,sintético,gaussian_0.05,8,TwoPhoton_MICE,30.372012379424568,0.8836996855729458
+DAE,gaussian_0.2,sintético,gaussian_0.05,9,WideField_BPAE_B,38.166981539040876,0.9426717490233995
+DAE,gaussian_0.2,sintético,gaussian_0.05,10,WideField_BPAE_G,31.767741343583324,0.7634699433477193
+DAE,gaussian_0.2,sintético,gaussian_0.05,11,WideField_BPAE_R,33.61315594614843,0.8847023982178386
+DAE,poisson_50,sintético,gaussian_0.05,0,Confocal_BPAE_B,35.656519839932756,0.9326860585776912
+DAE,poisson_50,sintético,gaussian_0.05,1,Confocal_BPAE_G,29.88952456217925,0.7118298821311672
+DAE,poisson_50,sintético,gaussian_0.05,2,Confocal_BPAE_R,32.68521750201442,0.8362233248404297
+DAE,poisson_50,sintético,gaussian_0.05,3,Confocal_FISH,32.183720822862156,0.8847810268813939
+DAE,poisson_50,sintético,gaussian_0.05,4,Confocal_MICE,34.139727309090524,0.9186499244896625
+DAE,poisson_50,sintético,gaussian_0.05,5,TwoPhoton_BPAE_B,34.20088574019533,0.9202264131108273
+DAE,poisson_50,sintético,gaussian_0.05,6,TwoPhoton_BPAE_G,30.927787344644344,0.6958346299652247
+DAE,poisson_50,sintético,gaussian_0.05,7,TwoPhoton_BPAE_R,35.41161368232015,0.8462703250541558
+DAE,poisson_50,sintético,gaussian_0.05,8,TwoPhoton_MICE,32.388267673504856,0.9062141821892553
+DAE,poisson_50,sintético,gaussian_0.05,9,WideField_BPAE_B,39.350952369626484,0.9437013404321437
+DAE,poisson_50,sintético,gaussian_0.05,10,WideField_BPAE_G,35.01344612470967,0.8522895630836956
+DAE,poisson_50,sintético,gaussian_0.05,11,WideField_BPAE_R,38.88165269204289,0.9394489218822283
+DAE,poisson_20,sintético,gaussian_0.05,0,Confocal_BPAE_B,35.49693252372791,0.9398515013500804
+DAE,poisson_20,sintético,gaussian_0.05,1,Confocal_BPAE_G,29.51411318035747,0.6891190670671461
+DAE,poisson_20,sintético,gaussian_0.05,2,Confocal_BPAE_R,32.412796256026304,0.8252996070684759
+DAE,poisson_20,sintético,gaussian_0.05,3,Confocal_FISH,31.735302196523904,0.8808850063614075
+DAE,poisson_20,sintético,gaussian_0.05,4,Confocal_MICE,34.10849305887174,0.9327315291746062
+DAE,poisson_20,sintético,gaussian_0.05,5,TwoPhoton_BPAE_B,33.832699933214585,0.9164250434580247
+DAE,poisson_20,sintético,gaussian_0.05,6,TwoPhoton_BPAE_G,30.586528502003816,0.6713932975609
+DAE,poisson_20,sintético,gaussian_0.05,7,TwoPhoton_BPAE_R,35.359059140151146,0.8375018856778482
+DAE,poisson_20,sintético,gaussian_0.05,8,TwoPhoton_MICE,31.860025039622254,0.9029091437867977
+DAE,poisson_20,sintético,gaussian_0.05,9,WideField_BPAE_B,39.00668205599275,0.943975599797311
+DAE,poisson_20,sintético,gaussian_0.05,10,WideField_BPAE_G,34.225902168508036,0.8254366670568657
+DAE,poisson_20,sintético,gaussian_0.05,11,WideField_BPAE_R,38.30250233721724,0.9320411026373288
+DAE,poisson_5,sintético,gaussian_0.05,0,Confocal_BPAE_B,34.59998876079583,0.9418401538569671
+DAE,poisson_5,sintético,gaussian_0.05,1,Confocal_BPAE_G,28.556977813853706,0.639150740375925
+DAE,poisson_5,sintético,gaussian_0.05,2,Confocal_BPAE_R,31.33312807660574,0.7812749454568819
+DAE,poisson_5,sintético,gaussian_0.05,3,Confocal_FISH,30.746084966995916,0.8581640923613977
+DAE,poisson_5,sintético,gaussian_0.05,4,Confocal_MICE,33.08713162297563,0.9217234139186944
+DAE,poisson_5,sintético,gaussian_0.05,5,TwoPhoton_BPAE_B,31.76469000340363,0.9026948435868848
+DAE,poisson_5,sintético,gaussian_0.05,6,TwoPhoton_BPAE_G,29.398911791379486,0.6199908704970539
+DAE,poisson_5,sintético,gaussian_0.05,7,TwoPhoton_BPAE_R,33.73945315977956,0.8035567983137039
+DAE,poisson_5,sintético,gaussian_0.05,8,TwoPhoton_MICE,30.55119670563966,0.8887346525405132
+DAE,poisson_5,sintético,gaussian_0.05,9,WideField_BPAE_B,33.81012143053597,0.9335114273733595
+DAE,poisson_5,sintético,gaussian_0.05,10,WideField_BPAE_G,31.395006643483192,0.7721181291910244
+DAE,poisson_5,sintético,gaussian_0.05,11,WideField_BPAE_R,34.17225510691604,0.9019631725203016
+Ruidosa (sin procesar),-,sintético,gaussian_0.1,0,Confocal_BPAE_B,22.422330925696482,0.181025807087367
+Ruidosa (sin procesar),-,sintético,gaussian_0.1,1,Confocal_BPAE_G,21.300524228582564,0.284415655931041
+Ruidosa (sin procesar),-,sintético,gaussian_0.1,2,Confocal_BPAE_R,22.340721870762188,0.21513912844232802
+Ruidosa (sin procesar),-,sintético,gaussian_0.1,3,Confocal_FISH,21.898486492352937,0.25359668013840353
+Ruidosa (sin procesar),-,sintético,gaussian_0.1,4,Confocal_MICE,22.018315941371775,0.22502327613580717
+Ruidosa (sin procesar),-,sintético,gaussian_0.1,5,TwoPhoton_BPAE_B,21.484450728262363,0.19174726724102964
+Ruidosa (sin procesar),-,sintético,gaussian_0.1,6,TwoPhoton_BPAE_G,20.918716719584328,0.24479293873564428
+Ruidosa (sin procesar),-,sintético,gaussian_0.1,7,TwoPhoton_BPAE_R,22.15377561563159,0.1814895839969892
+Ruidosa (sin procesar),-,sintético,gaussian_0.1,8,TwoPhoton_MICE,21.172069770093778,0.1844283730113017
+Ruidosa (sin procesar),-,sintético,gaussian_0.1,9,WideField_BPAE_B,20.651418443033926,0.14461525429952288
+Ruidosa (sin procesar),-,sintético,gaussian_0.1,10,WideField_BPAE_G,20.250147000529324,0.17417297517902064
+Ruidosa (sin procesar),-,sintético,gaussian_0.1,11,WideField_BPAE_R,20.999702177792937,0.14705049035892845
+Filtro gaussiano,-,sintético,gaussian_0.1,0,Confocal_BPAE_B,33.859718588206526,0.8216092446805416
+Filtro gaussiano,-,sintético,gaussian_0.1,1,Confocal_BPAE_G,28.97507674763032,0.6947928690502753
+Filtro gaussiano,-,sintético,gaussian_0.1,2,Confocal_BPAE_R,31.90529388960451,0.7524173932537207
+Filtro gaussiano,-,sintético,gaussian_0.1,3,Confocal_FISH,30.16806880994134,0.7967230183610428
+Filtro gaussiano,-,sintético,gaussian_0.1,4,Confocal_MICE,31.929447814905593,0.8518696296383631
+Filtro gaussiano,-,sintético,gaussian_0.1,5,TwoPhoton_BPAE_B,32.575371153105074,0.8448642312847283
+Filtro gaussiano,-,sintético,gaussian_0.1,6,TwoPhoton_BPAE_G,30.589723871939654,0.7004296065118903
+Filtro gaussiano,-,sintético,gaussian_0.1,7,TwoPhoton_BPAE_R,34.10192206587773,0.7954945875786792
+Filtro gaussiano,-,sintético,gaussian_0.1,8,TwoPhoton_MICE,30.223919947087772,0.8278133042546119
+Filtro gaussiano,-,sintético,gaussian_0.1,9,WideField_BPAE_B,35.73624524204424,0.8776308403432518
+Filtro gaussiano,-,sintético,gaussian_0.1,10,WideField_BPAE_G,33.73015361740881,0.8312468527031256
+Filtro gaussiano,-,sintético,gaussian_0.1,11,WideField_BPAE_R,35.52760140691929,0.8757073024301235
+Filtro de mediana,-,sintético,gaussian_0.1,0,Confocal_BPAE_B,32.78322445405123,0.8070353796160145
+Filtro de mediana,-,sintético,gaussian_0.1,1,Confocal_BPAE_G,27.324627364557323,0.5925273617160144
+Filtro de mediana,-,sintético,gaussian_0.1,2,Confocal_BPAE_R,30.454769055549917,0.6862478346953873
+Filtro de mediana,-,sintético,gaussian_0.1,3,Confocal_FISH,28.2455261440057,0.7476782914539953
+Filtro de mediana,-,sintético,gaussian_0.1,4,Confocal_MICE,29.69619624186911,0.832414129675366
+Filtro de mediana,-,sintético,gaussian_0.1,5,TwoPhoton_BPAE_B,31.628305266655353,0.8339181298471761
+Filtro de mediana,-,sintético,gaussian_0.1,6,TwoPhoton_BPAE_G,29.210314540884927,0.6042959505482787
+Filtro de mediana,-,sintético,gaussian_0.1,7,TwoPhoton_BPAE_R,33.17845619377668,0.752182054943253
+Filtro de mediana,-,sintético,gaussian_0.1,8,TwoPhoton_MICE,28.639631904714605,0.8108178212614197
+Filtro de mediana,-,sintético,gaussian_0.1,9,WideField_BPAE_B,35.379260105895696,0.8743433333397278
+Filtro de mediana,-,sintético,gaussian_0.1,10,WideField_BPAE_G,32.264980213687366,0.7653185369074713
+Filtro de mediana,-,sintético,gaussian_0.1,11,WideField_BPAE_R,34.66186695534991,0.8575729373860611
+DAE,gaussian_0.05,sintético,gaussian_0.1,0,Confocal_BPAE_B,32.29642019908913,0.8259448911546853
+DAE,gaussian_0.05,sintético,gaussian_0.1,1,Confocal_BPAE_G,28.55784589249066,0.6583451037960404
+DAE,gaussian_0.05,sintético,gaussian_0.1,2,Confocal_BPAE_R,30.488227142638745,0.7307851760995929
+DAE,gaussian_0.05,sintético,gaussian_0.1,3,Confocal_FISH,30.08955447627491,0.797874707094621
+DAE,gaussian_0.05,sintético,gaussian_0.1,4,Confocal_MICE,30.82471519541336,0.8142939594014874
+DAE,gaussian_0.05,sintético,gaussian_0.1,5,TwoPhoton_BPAE_B,30.89432463436132,0.7913062123760772
+DAE,gaussian_0.05,sintético,gaussian_0.1,6,TwoPhoton_BPAE_G,29.445077646207388,0.6551110081671414
+DAE,gaussian_0.05,sintético,gaussian_0.1,7,TwoPhoton_BPAE_R,31.498732523423488,0.7405414016112744
+DAE,gaussian_0.05,sintético,gaussian_0.1,8,TwoPhoton_MICE,30.043468063192407,0.8130577301255109
+DAE,gaussian_0.05,sintético,gaussian_0.1,9,WideField_BPAE_B,33.290323108516134,0.8717845111964898
+DAE,gaussian_0.05,sintético,gaussian_0.1,10,WideField_BPAE_G,31.6666283136071,0.8056775953267808
+DAE,gaussian_0.05,sintético,gaussian_0.1,11,WideField_BPAE_R,32.94811353900699,0.8429500564018829
+DAE,gaussian_0.1,sintético,gaussian_0.1,0,Confocal_BPAE_B,35.738121795971466,0.9501691893746539
+DAE,gaussian_0.1,sintético,gaussian_0.1,1,Confocal_BPAE_G,29.2734540816368,0.6794488780861613
+DAE,gaussian_0.1,sintético,gaussian_0.1,2,Confocal_BPAE_R,31.99104551384007,0.8148169889293807
+DAE,gaussian_0.1,sintético,gaussian_0.1,3,Confocal_FISH,31.615494384306576,0.8747328379585818
+DAE,gaussian_0.1,sintético,gaussian_0.1,4,Confocal_MICE,33.96207127963063,0.9282711188484882
+DAE,gaussian_0.1,sintético,gaussian_0.1,5,TwoPhoton_BPAE_B,34.01750225893196,0.9210294709777226
+DAE,gaussian_0.1,sintético,gaussian_0.1,6,TwoPhoton_BPAE_G,30.293687981430224,0.665376039744424
+DAE,gaussian_0.1,sintético,gaussian_0.1,7,TwoPhoton_BPAE_R,34.711279356525324,0.8234980313223217
+DAE,gaussian_0.1,sintético,gaussian_0.1,8,TwoPhoton_MICE,32.28059951347336,0.9019894134506085
+DAE,gaussian_0.1,sintético,gaussian_0.1,9,WideField_BPAE_B,37.89429447201279,0.935831669520469
+DAE,gaussian_0.1,sintético,gaussian_0.1,10,WideField_BPAE_G,33.59261046416177,0.8201278220249543
+DAE,gaussian_0.1,sintético,gaussian_0.1,11,WideField_BPAE_R,37.16892351266346,0.9229819844490337
+DAE,gaussian_0.2,sintético,gaussian_0.1,0,Confocal_BPAE_B,34.93146547154001,0.9352578676361641
+DAE,gaussian_0.2,sintético,gaussian_0.1,1,Confocal_BPAE_G,27.879554134548286,0.592381353134943
+DAE,gaussian_0.2,sintético,gaussian_0.1,2,Confocal_BPAE_R,30.09010662465597,0.7344143712471345
+DAE,gaussian_0.2,sintético,gaussian_0.1,3,Confocal_FISH,30.25838388740553,0.8307621698308473
+DAE,gaussian_0.2,sintético,gaussian_0.1,4,Confocal_MICE,32.56147554748841,0.9077626638777639
+DAE,gaussian_0.2,sintético,gaussian_0.1,5,TwoPhoton_BPAE_B,32.98898691748769,0.913055084682438
+DAE,gaussian_0.2,sintético,gaussian_0.1,6,TwoPhoton_BPAE_G,28.98443835559419,0.5970856177056407
+DAE,gaussian_0.2,sintético,gaussian_0.1,7,TwoPhoton_BPAE_R,33.196329158167245,0.7931861876780624
+DAE,gaussian_0.2,sintético,gaussian_0.1,8,TwoPhoton_MICE,30.65908545923488,0.8866213305198034
+DAE,gaussian_0.2,sintético,gaussian_0.1,9,WideField_BPAE_B,37.85352531564188,0.9413512274229634
+DAE,gaussian_0.2,sintético,gaussian_0.1,10,WideField_BPAE_G,31.842682648627072,0.7657367141201464
+DAE,gaussian_0.2,sintético,gaussian_0.1,11,WideField_BPAE_R,34.11467160878971,0.8899974202726066
+DAE,poisson_50,sintético,gaussian_0.1,0,Confocal_BPAE_B,32.16079979461624,0.7854272434047551
+DAE,poisson_50,sintético,gaussian_0.1,1,Confocal_BPAE_G,28.904038855758746,0.660565224933383
+DAE,poisson_50,sintético,gaussian_0.1,2,Confocal_BPAE_R,30.75236228657443,0.7266670594285136
+DAE,poisson_50,sintético,gaussian_0.1,3,Confocal_FISH,30.20884188596962,0.7692613202646411
+DAE,poisson_50,sintético,gaussian_0.1,4,Confocal_MICE,30.94157080772511,0.7662422318378703
+DAE,poisson_50,sintético,gaussian_0.1,5,TwoPhoton_BPAE_B,31.911332105790827,0.8311496737897797
+DAE,poisson_50,sintético,gaussian_0.1,6,TwoPhoton_BPAE_G,30.009848040194672,0.6646744221374469
+DAE,poisson_50,sintético,gaussian_0.1,7,TwoPhoton_BPAE_R,31.92767277167064,0.7129887981002583
+DAE,poisson_50,sintético,gaussian_0.1,8,TwoPhoton_MICE,31.323280307193897,0.8620066788577627
+DAE,poisson_50,sintético,gaussian_0.1,9,WideField_BPAE_B,35.6540933291305,0.9010154882775311
+DAE,poisson_50,sintético,gaussian_0.1,10,WideField_BPAE_G,32.68490035327835,0.8131878181011188
+DAE,poisson_50,sintético,gaussian_0.1,11,WideField_BPAE_R,34.803317080876404,0.8780523576458967
+DAE,poisson_20,sintético,gaussian_0.1,0,Confocal_BPAE_B,32.08868662862966,0.8161766408248635
+DAE,poisson_20,sintético,gaussian_0.1,1,Confocal_BPAE_G,28.74976881658279,0.6543452905766355
+DAE,poisson_20,sintético,gaussian_0.1,2,Confocal_BPAE_R,30.534135484990102,0.7211506829587339
+DAE,poisson_20,sintético,gaussian_0.1,3,Confocal_FISH,30.06500871416517,0.7965829342249856
+DAE,poisson_20,sintético,gaussian_0.1,4,Confocal_MICE,30.93327528590194,0.83685227268187
+DAE,poisson_20,sintético,gaussian_0.1,5,TwoPhoton_BPAE_B,32.30797391123661,0.8900721887328789
+DAE,poisson_20,sintético,gaussian_0.1,6,TwoPhoton_BPAE_G,30.08775215688534,0.6604563517501413
+DAE,poisson_20,sintético,gaussian_0.1,7,TwoPhoton_BPAE_R,32.1426907751887,0.7726811526003662
+DAE,poisson_20,sintético,gaussian_0.1,8,TwoPhoton_MICE,31.265756597299067,0.8912490952613406
+DAE,poisson_20,sintético,gaussian_0.1,9,WideField_BPAE_B,37.75468279102738,0.9346129580372555
+DAE,poisson_20,sintético,gaussian_0.1,10,WideField_BPAE_G,33.35674665786244,0.8133012716116998
+DAE,poisson_20,sintético,gaussian_0.1,11,WideField_BPAE_R,35.73897474674413,0.9116906687138698
+DAE,poisson_5,sintético,gaussian_0.1,0,Confocal_BPAE_B,34.38453025791439,0.9277753385533338
+DAE,poisson_5,sintético,gaussian_0.1,1,Confocal_BPAE_G,28.53806182353782,0.6318734766412584
+DAE,poisson_5,sintético,gaussian_0.1,2,Confocal_BPAE_R,31.304099681270937,0.7705017016391479
+DAE,poisson_5,sintético,gaussian_0.1,3,Confocal_FISH,30.592926847131558,0.8473676310880247
+DAE,poisson_5,sintético,gaussian_0.1,4,Confocal_MICE,32.88242833258878,0.9181468285340245
+DAE,poisson_5,sintético,gaussian_0.1,5,TwoPhoton_BPAE_B,32.221124545722404,0.9074511332464282
+DAE,poisson_5,sintético,gaussian_0.1,6,TwoPhoton_BPAE_G,29.451291507339622,0.6172505239850428
+DAE,poisson_5,sintético,gaussian_0.1,7,TwoPhoton_BPAE_R,33.793424786781785,0.7975164722860489
+DAE,poisson_5,sintético,gaussian_0.1,8,TwoPhoton_MICE,31.004221108118273,0.8943333459153927
+DAE,poisson_5,sintético,gaussian_0.1,9,WideField_BPAE_B,35.351134604568976,0.9356135299654995
+DAE,poisson_5,sintético,gaussian_0.1,10,WideField_BPAE_G,31.968976080763962,0.774251408918834
+DAE,poisson_5,sintético,gaussian_0.1,11,WideField_BPAE_R,35.10829159160651,0.9034366066065469
+Ruidosa (sin procesar),-,sintético,gaussian_0.2,0,Confocal_BPAE_B,16.64328626391321,0.05458075363426008
+Ruidosa (sin procesar),-,sintético,gaussian_0.2,1,Confocal_BPAE_G,16.116737388222052,0.11170992373591958
+Ruidosa (sin procesar),-,sintético,gaussian_0.2,2,Confocal_BPAE_R,16.720048642038634,0.06674986339578613
+Ruidosa (sin procesar),-,sintético,gaussian_0.2,3,Confocal_FISH,16.411558823186347,0.0982697403552964
+Ruidosa (sin procesar),-,sintético,gaussian_0.2,4,Confocal_MICE,16.502420944721568,0.0854215656876651
+Ruidosa (sin procesar),-,sintético,gaussian_0.2,5,TwoPhoton_BPAE_B,16.19451462237746,0.07522529321473197
+Ruidosa (sin procesar),-,sintético,gaussian_0.2,6,TwoPhoton_BPAE_G,15.880023109636669,0.09069222980674116
+Ruidosa (sin procesar),-,sintético,gaussian_0.2,7,TwoPhoton_BPAE_R,16.686014379828812,0.0551796492167193
+Ruidosa (sin procesar),-,sintético,gaussian_0.2,8,TwoPhoton_MICE,16.108387352975885,0.08092160048266026
+Ruidosa (sin procesar),-,sintético,gaussian_0.2,9,WideField_BPAE_B,15.670166455304837,0.055084472858908204
+Ruidosa (sin procesar),-,sintético,gaussian_0.2,10,WideField_BPAE_G,15.182346082083,0.060599384253602305
+Ruidosa (sin procesar),-,sintético,gaussian_0.2,11,WideField_BPAE_R,15.942143468812693,0.05032490556227487
+Filtro gaussiano,-,sintético,gaussian_0.2,0,Confocal_BPAE_B,31.600847130045544,0.7406235830494757
+Filtro gaussiano,-,sintético,gaussian_0.2,1,Confocal_BPAE_G,27.167810233931963,0.5950897755621674
+Filtro gaussiano,-,sintético,gaussian_0.2,2,Confocal_BPAE_R,30.063061204097487,0.6514563013126868
+Filtro gaussiano,-,sintético,gaussian_0.2,3,Confocal_FISH,27.840131508202294,0.7086972347393434
+Filtro gaussiano,-,sintético,gaussian_0.2,4,Confocal_MICE,28.958245634332545,0.7858291277483989
+Filtro gaussiano,-,sintético,gaussian_0.2,5,TwoPhoton_BPAE_B,30.320122199056282,0.8082377570208651
+Filtro gaussiano,-,sintético,gaussian_0.2,6,TwoPhoton_BPAE_G,28.868703566258983,0.6131835951951985
+Filtro gaussiano,-,sintético,gaussian_0.2,7,TwoPhoton_BPAE_R,32.082187102488696,0.731351214853339
+Filtro gaussiano,-,sintético,gaussian_0.2,8,TwoPhoton_MICE,27.921876841829945,0.7919996951453053
+Filtro gaussiano,-,sintético,gaussian_0.2,9,WideField_BPAE_B,33.24328891754921,0.8599435111801098
+Filtro gaussiano,-,sintético,gaussian_0.2,10,WideField_BPAE_G,31.241926779838177,0.7629444961861767
+Filtro gaussiano,-,sintético,gaussian_0.2,11,WideField_BPAE_R,32.91910090114254,0.8381262667329799
+Filtro de mediana,-,sintético,gaussian_0.2,0,Confocal_BPAE_B,30.212089494043497,0.6417010085542405
+Filtro de mediana,-,sintético,gaussian_0.2,1,Confocal_BPAE_G,26.17168788391059,0.5071019164250142
+Filtro de mediana,-,sintético,gaussian_0.2,2,Confocal_BPAE_R,28.685437496702797,0.552583383617703
+Filtro de mediana,-,sintético,gaussian_0.2,3,Confocal_FISH,27.02630119626136,0.6142645599764213
+Filtro de mediana,-,sintético,gaussian_0.2,4,Confocal_MICE,28.036198804643067,0.6597370581055376
+Filtro de mediana,-,sintético,gaussian_0.2,5,TwoPhoton_BPAE_B,28.780175487900035,0.6658418134496177
+Filtro de mediana,-,sintético,gaussian_0.2,6,TwoPhoton_BPAE_G,27.512679193173245,0.516300275500901
+Filtro de mediana,-,sintético,gaussian_0.2,7,TwoPhoton_BPAE_R,29.943727042163978,0.5966187013596372
+Filtro de mediana,-,sintético,gaussian_0.2,8,TwoPhoton_MICE,27.054782229579114,0.6543519652167906
+Filtro de mediana,-,sintético,gaussian_0.2,9,WideField_BPAE_B,30.586101071702988,0.7189020407122342
+Filtro de mediana,-,sintético,gaussian_0.2,10,WideField_BPAE_G,29.286791492260793,0.6505546992372357
+Filtro de mediana,-,sintético,gaussian_0.2,11,WideField_BPAE_R,30.24981307573459,0.6947974335848637
+DAE,gaussian_0.05,sintético,gaussian_0.2,0,Confocal_BPAE_B,26.012250293012862,0.5269365960448156
+DAE,gaussian_0.05,sintético,gaussian_0.2,1,Confocal_BPAE_G,25.513032040025987,0.5286233013119489
+DAE,gaussian_0.05,sintético,gaussian_0.2,2,Confocal_BPAE_R,25.88733780021545,0.48936223827694364
+DAE,gaussian_0.05,sintético,gaussian_0.2,3,Confocal_FISH,25.633790422517425,0.576351270156356
+DAE,gaussian_0.05,sintético,gaussian_0.2,4,Confocal_MICE,26.095671398810552,0.5955014512239263
+DAE,gaussian_0.05,sintético,gaussian_0.2,5,TwoPhoton_BPAE_B,27.085812456150407,0.6215341308420959
+DAE,gaussian_0.05,sintético,gaussian_0.2,6,TwoPhoton_BPAE_G,26.093407715226995,0.5339045879941856
+DAE,gaussian_0.05,sintético,gaussian_0.2,7,TwoPhoton_BPAE_R,26.829602275151053,0.5416154342469133
+DAE,gaussian_0.05,sintético,gaussian_0.2,8,TwoPhoton_MICE,26.644561659829055,0.6202159587701453
+DAE,gaussian_0.05,sintético,gaussian_0.2,9,WideField_BPAE_B,27.485148100770004,0.6603877426759336
+DAE,gaussian_0.05,sintético,gaussian_0.2,10,WideField_BPAE_G,25.59951728807718,0.6452654346590787
+DAE,gaussian_0.05,sintético,gaussian_0.2,11,WideField_BPAE_R,27.45564223351259,0.6553833090048882
+DAE,gaussian_0.1,sintético,gaussian_0.2,0,Confocal_BPAE_B,31.339627494995405,0.6946197234195156
+DAE,gaussian_0.1,sintético,gaussian_0.2,1,Confocal_BPAE_G,26.954155415854434,0.578529871135708
+DAE,gaussian_0.1,sintético,gaussian_0.2,2,Confocal_BPAE_R,29.24162219590192,0.6457122713740127
+DAE,gaussian_0.1,sintético,gaussian_0.2,3,Confocal_FISH,28.402484262390285,0.692186002794489
+DAE,gaussian_0.1,sintético,gaussian_0.2,4,Confocal_MICE,29.095575044904272,0.6996445275201972
+DAE,gaussian_0.1,sintético,gaussian_0.2,5,TwoPhoton_BPAE_B,28.428309408430913,0.7136410163206636
+DAE,gaussian_0.1,sintético,gaussian_0.2,6,TwoPhoton_BPAE_G,27.81798616207256,0.5830756884793531
+DAE,gaussian_0.1,sintético,gaussian_0.2,7,TwoPhoton_BPAE_R,29.37720277147157,0.6294318681905575
+DAE,gaussian_0.1,sintético,gaussian_0.2,8,TwoPhoton_MICE,28.364985992425133,0.7405333634116946
+DAE,gaussian_0.1,sintético,gaussian_0.2,9,WideField_BPAE_B,30.72868581326057,0.772147066015505
+DAE,gaussian_0.1,sintético,gaussian_0.2,10,WideField_BPAE_G,29.178820435869874,0.6841825148522157
+DAE,gaussian_0.1,sintético,gaussian_0.2,11,WideField_BPAE_R,30.051707080508407,0.7512343958853398
+DAE,gaussian_0.2,sintético,gaussian_0.2,0,Confocal_BPAE_B,34.12843547104211,0.9314765705693197
+DAE,gaussian_0.2,sintético,gaussian_0.2,1,Confocal_BPAE_G,28.091488140667188,0.6191130790368267
+DAE,gaussian_0.2,sintético,gaussian_0.2,2,Confocal_BPAE_R,30.509118495530995,0.7482612190211703
+DAE,gaussian_0.2,sintético,gaussian_0.2,3,Confocal_FISH,29.81108097790575,0.8312445741975992
+DAE,gaussian_0.2,sintético,gaussian_0.2,4,Confocal_MICE,31.92029052323059,0.9004630337173004
+DAE,gaussian_0.2,sintético,gaussian_0.2,5,TwoPhoton_BPAE_B,32.675570118396664,0.9095684750785603
+DAE,gaussian_0.2,sintético,gaussian_0.2,6,TwoPhoton_BPAE_G,29.18093713619612,0.615527936188529
+DAE,gaussian_0.2,sintético,gaussian_0.2,7,TwoPhoton_BPAE_R,33.57378166312567,0.796814842742537
+DAE,gaussian_0.2,sintético,gaussian_0.2,8,TwoPhoton_MICE,30.961418780335038,0.8898065637171124
+DAE,gaussian_0.2,sintético,gaussian_0.2,9,WideField_BPAE_B,36.35907248557986,0.9284060698738771
+DAE,gaussian_0.2,sintético,gaussian_0.2,10,WideField_BPAE_G,31.46324390486626,0.766271545378389
+DAE,gaussian_0.2,sintético,gaussian_0.2,11,WideField_BPAE_R,34.63240987254695,0.8943904531676384
+DAE,poisson_50,sintético,gaussian_0.2,0,Confocal_BPAE_B,28.133746759631908,0.594782580410144
+DAE,poisson_50,sintético,gaussian_0.2,1,Confocal_BPAE_G,26.50944419259472,0.5433919107977935
+DAE,poisson_50,sintético,gaussian_0.2,2,Confocal_BPAE_R,27.549758698904242,0.5326414380455174
+DAE,poisson_50,sintético,gaussian_0.2,3,Confocal_FISH,27.375541098595697,0.6276509964429515
+DAE,poisson_50,sintético,gaussian_0.2,4,Confocal_MICE,28.39141076791344,0.6573605156019419
+DAE,poisson_50,sintético,gaussian_0.2,5,TwoPhoton_BPAE_B,28.547861604268704,0.6282941288048554
+DAE,poisson_50,sintético,gaussian_0.2,6,TwoPhoton_BPAE_G,26.99679456897161,0.5401046858694791
+DAE,poisson_50,sintético,gaussian_0.2,7,TwoPhoton_BPAE_R,29.052815513581997,0.5764994167050653
+DAE,poisson_50,sintético,gaussian_0.2,8,TwoPhoton_MICE,27.51506093284331,0.623649810100722
+DAE,poisson_50,sintético,gaussian_0.2,9,WideField_BPAE_B,29.031515188942127,0.6799700621025501
+DAE,poisson_50,sintético,gaussian_0.2,10,WideField_BPAE_G,27.7453250736919,0.6642730631795543
+DAE,poisson_50,sintético,gaussian_0.2,11,WideField_BPAE_R,28.979241271555498,0.661290000120434
+DAE,poisson_20,sintético,gaussian_0.2,0,Confocal_BPAE_B,26.56616330000434,0.5554065271964457
+DAE,poisson_20,sintético,gaussian_0.2,1,Confocal_BPAE_G,26.369081990999756,0.5543154945816595
+DAE,poisson_20,sintético,gaussian_0.2,2,Confocal_BPAE_R,26.267496403606717,0.48755602896636796
+DAE,poisson_20,sintético,gaussian_0.2,3,Confocal_FISH,26.48936286561206,0.6231188202113188
+DAE,poisson_20,sintético,gaussian_0.2,4,Confocal_MICE,27.404892268099132,0.6834860697697208
+DAE,poisson_20,sintético,gaussian_0.2,5,TwoPhoton_BPAE_B,28.50311130224926,0.7134957800781964
+DAE,poisson_20,sintético,gaussian_0.2,6,TwoPhoton_BPAE_G,27.392642055691798,0.5734172571674805
+DAE,poisson_20,sintético,gaussian_0.2,7,TwoPhoton_BPAE_R,28.086714953769754,0.6201768998761984
+DAE,poisson_20,sintético,gaussian_0.2,8,TwoPhoton_MICE,27.74414266853904,0.7028200906805903
+DAE,poisson_20,sintético,gaussian_0.2,9,WideField_BPAE_B,30.17431913444462,0.7613963730023505
+DAE,poisson_20,sintético,gaussian_0.2,10,WideField_BPAE_G,29.223621024093767,0.7060705423358622
+DAE,poisson_20,sintético,gaussian_0.2,11,WideField_BPAE_R,29.598947609199758,0.74038815390693
+DAE,poisson_5,sintético,gaussian_0.2,0,Confocal_BPAE_B,28.570004364715366,0.6528824160393112
+DAE,poisson_5,sintético,gaussian_0.2,1,Confocal_BPAE_G,27.51050515052709,0.5903530599654179
+DAE,poisson_5,sintético,gaussian_0.2,2,Confocal_BPAE_R,27.914757904599888,0.5624807995517624
+DAE,poisson_5,sintético,gaussian_0.2,3,Confocal_FISH,27.72785334788545,0.6828237338055227
+DAE,poisson_5,sintético,gaussian_0.2,4,Confocal_MICE,28.71898768665193,0.7522259450076623
+DAE,poisson_5,sintético,gaussian_0.2,5,TwoPhoton_BPAE_B,30.17971089239392,0.8237289970148218
+DAE,poisson_5,sintético,gaussian_0.2,6,TwoPhoton_BPAE_G,28.825544263182255,0.6084137075379757
+DAE,poisson_5,sintético,gaussian_0.2,7,TwoPhoton_BPAE_R,29.973704943870946,0.6900244968564911
+DAE,poisson_5,sintético,gaussian_0.2,8,TwoPhoton_MICE,29.852688145859517,0.8485251176580018
+DAE,poisson_5,sintético,gaussian_0.2,9,WideField_BPAE_B,34.342327393269755,0.916583888098369
+DAE,poisson_5,sintético,gaussian_0.2,10,WideField_BPAE_G,31.23468941142495,0.7617748090671553
+DAE,poisson_5,sintético,gaussian_0.2,11,WideField_BPAE_R,32.655777312833095,0.8535159704135663
+Ruidosa (sin procesar),-,sintético,poisson_50,0,Confocal_BPAE_B,29.83927842198664,0.6641284583022979
+Ruidosa (sin procesar),-,sintético,poisson_50,1,Confocal_BPAE_G,26.71326772573405,0.6102048044838009
+Ruidosa (sin procesar),-,sintético,poisson_50,2,Confocal_BPAE_R,30.61983103871786,0.7140707644743087
+Ruidosa (sin procesar),-,sintético,poisson_50,3,Confocal_FISH,28.15911717240112,0.6493142049080846
+Ruidosa (sin procesar),-,sintético,poisson_50,4,Confocal_MICE,28.420491026824102,0.5918598191780013
+Ruidosa (sin procesar),-,sintético,poisson_50,5,TwoPhoton_BPAE_B,26.17398841657745,0.43809842528730464
+Ruidosa (sin procesar),-,sintético,poisson_50,6,TwoPhoton_BPAE_G,25.839453675823627,0.5118707096242341
+Ruidosa (sin procesar),-,sintético,poisson_50,7,TwoPhoton_BPAE_R,29.55931842661898,0.5696302590587248
+Ruidosa (sin procesar),-,sintético,poisson_50,8,TwoPhoton_MICE,26.35109071822722,0.4076173570723725
+Ruidosa (sin procesar),-,sintético,poisson_50,9,WideField_BPAE_B,23.840858975280774,0.2902924585166498
+Ruidosa (sin procesar),-,sintético,poisson_50,10,WideField_BPAE_G,23.879473332530978,0.32767465481892094
+Ruidosa (sin procesar),-,sintético,poisson_50,11,WideField_BPAE_R,25.99935761597684,0.36827655236369694
+Filtro gaussiano,-,sintético,poisson_50,0,Confocal_BPAE_B,37.892529772653006,0.9468510515932467
+Filtro gaussiano,-,sintético,poisson_50,1,Confocal_BPAE_G,32.460770756390204,0.8530545366247076
+Filtro gaussiano,-,sintético,poisson_50,2,Confocal_BPAE_R,36.29816939260722,0.92339274128735
+Filtro gaussiano,-,sintético,poisson_50,3,Confocal_FISH,34.18057852270595,0.9135520964539422
+Filtro gaussiano,-,sintético,poisson_50,4,Confocal_MICE,36.536915546238134,0.9314777908499896
+Filtro gaussiano,-,sintético,poisson_50,5,TwoPhoton_BPAE_B,34.828453651943356,0.8772044454419603
+Filtro gaussiano,-,sintético,poisson_50,6,TwoPhoton_BPAE_G,33.18171127831776,0.8275044929048131
+Filtro gaussiano,-,sintético,poisson_50,7,TwoPhoton_BPAE_R,37.853136829046655,0.9026402060226671
+Filtro gaussiano,-,sintético,poisson_50,8,TwoPhoton_MICE,33.81103238097941,0.8546547699255177
+Filtro gaussiano,-,sintético,poisson_50,9,WideField_BPAE_B,34.32689856518746,0.8229860397785002
+Filtro gaussiano,-,sintético,poisson_50,10,WideField_BPAE_G,34.09451479592446,0.8312528741135713
+Filtro gaussiano,-,sintético,poisson_50,11,WideField_BPAE_R,36.442733085642644,0.8726988046946761
+Filtro de mediana,-,sintético,poisson_50,0,Confocal_BPAE_B,35.871938743378834,0.9142731614506324
+Filtro de mediana,-,sintético,poisson_50,1,Confocal_BPAE_G,29.78257982650185,0.7415352909511287
+Filtro de mediana,-,sintético,poisson_50,2,Confocal_BPAE_R,32.87191245994268,0.8138662488698467
+Filtro de mediana,-,sintético,poisson_50,3,Confocal_FISH,31.439352909749772,0.866175032899605
+Filtro de mediana,-,sintético,poisson_50,4,Confocal_MICE,33.956531843862926,0.8986192754338412
+Filtro de mediana,-,sintético,poisson_50,5,TwoPhoton_BPAE_B,33.518000277224964,0.8581176824322339
+Filtro de mediana,-,sintético,poisson_50,6,TwoPhoton_BPAE_G,30.989870087522682,0.723739195446472
+Filtro de mediana,-,sintético,poisson_50,7,TwoPhoton_BPAE_R,35.3591617650359,0.8366608681873754
+Filtro de mediana,-,sintético,poisson_50,8,TwoPhoton_MICE,31.971364880629956,0.8344758092214059
+Filtro de mediana,-,sintético,poisson_50,9,WideField_BPAE_B,34.264088401935936,0.8251001065406302
+Filtro de mediana,-,sintético,poisson_50,10,WideField_BPAE_G,33.39323279367528,0.80575547296945
+Filtro de mediana,-,sintético,poisson_50,11,WideField_BPAE_R,35.754518616252085,0.8610918194146938
+DAE,gaussian_0.05,sintético,poisson_50,0,Confocal_BPAE_B,35.977186473405595,0.9561352208018854
+DAE,gaussian_0.05,sintético,poisson_50,1,Confocal_BPAE_G,29.714996451738532,0.7101640764925246
+DAE,gaussian_0.05,sintético,poisson_50,2,Confocal_BPAE_R,32.593195306213175,0.8411905420666134
+DAE,gaussian_0.05,sintético,poisson_50,3,Confocal_FISH,32.06482955782404,0.8921055181209496
+DAE,gaussian_0.05,sintético,poisson_50,4,Confocal_MICE,34.39727134107227,0.9374112679919298
+DAE,gaussian_0.05,sintético,poisson_50,5,TwoPhoton_BPAE_B,33.99233930005145,0.9232639220234005
+DAE,gaussian_0.05,sintético,poisson_50,6,TwoPhoton_BPAE_G,30.850634586835675,0.6986959470484218
+DAE,gaussian_0.05,sintético,poisson_50,7,TwoPhoton_BPAE_R,35.64261134570654,0.8480886936318227
+DAE,gaussian_0.05,sintético,poisson_50,8,TwoPhoton_MICE,32.27033271183542,0.9056424968613115
+DAE,gaussian_0.05,sintético,poisson_50,9,WideField_BPAE_B,36.37063667034818,0.9311782799956493
+DAE,gaussian_0.05,sintético,poisson_50,10,WideField_BPAE_G,34.492104279415074,0.8454606554281124
+DAE,gaussian_0.05,sintético,poisson_50,11,WideField_BPAE_R,38.58561907229633,0.9360457633443944
+DAE,gaussian_0.1,sintético,poisson_50,0,Confocal_BPAE_B,35.81218266794214,0.9482058884728759
+DAE,gaussian_0.1,sintético,poisson_50,1,Confocal_BPAE_G,29.32361966271369,0.6716013761898647
+DAE,gaussian_0.1,sintético,poisson_50,2,Confocal_BPAE_R,31.65438100019596,0.7833468422170929
+DAE,gaussian_0.1,sintético,poisson_50,3,Confocal_FISH,31.668361894901143,0.8720119595642593
+DAE,gaussian_0.1,sintético,poisson_50,4,Confocal_MICE,34.000711237116526,0.930066402410051
+DAE,gaussian_0.1,sintético,poisson_50,5,TwoPhoton_BPAE_B,33.61865126510706,0.9193481428569839
+DAE,gaussian_0.1,sintético,poisson_50,6,TwoPhoton_BPAE_G,30.227971746544945,0.6567494728784361
+DAE,gaussian_0.1,sintético,poisson_50,7,TwoPhoton_BPAE_R,33.89994838337933,0.8057801474591909
+DAE,gaussian_0.1,sintético,poisson_50,8,TwoPhoton_MICE,31.806193140595248,0.8996159823883448
+DAE,gaussian_0.1,sintético,poisson_50,9,WideField_BPAE_B,36.77941754791598,0.93546347491518
+DAE,gaussian_0.1,sintético,poisson_50,10,WideField_BPAE_G,33.12846465125741,0.8205112010076374
+DAE,gaussian_0.1,sintético,poisson_50,11,WideField_BPAE_R,36.5954715631167,0.9216452622885686
+DAE,gaussian_0.2,sintético,poisson_50,0,Confocal_BPAE_B,34.439194355103155,0.8901883395510456
+DAE,gaussian_0.2,sintético,poisson_50,1,Confocal_BPAE_G,27.79576768830011,0.590798060866593
+DAE,gaussian_0.2,sintético,poisson_50,2,Confocal_BPAE_R,29.899068486439198,0.7358939441680132
+DAE,gaussian_0.2,sintético,poisson_50,3,Confocal_FISH,30.12871704568141,0.8172049923106255
+DAE,gaussian_0.2,sintético,poisson_50,4,Confocal_MICE,32.47723682657718,0.9002170516247876
+DAE,gaussian_0.2,sintético,poisson_50,5,TwoPhoton_BPAE_B,32.51931658106995,0.9085751199002557
+DAE,gaussian_0.2,sintético,poisson_50,6,TwoPhoton_BPAE_G,28.882070754622138,0.5947200791092844
+DAE,gaussian_0.2,sintético,poisson_50,7,TwoPhoton_BPAE_R,32.845770265866776,0.787857159664723
+DAE,gaussian_0.2,sintético,poisson_50,8,TwoPhoton_MICE,30.299492567760545,0.8835381953638248
+DAE,gaussian_0.2,sintético,poisson_50,9,WideField_BPAE_B,37.6198600881431,0.9407218385002528
+DAE,gaussian_0.2,sintético,poisson_50,10,WideField_BPAE_G,31.82271563916864,0.7649690658922166
+DAE,gaussian_0.2,sintético,poisson_50,11,WideField_BPAE_R,33.52208554510827,0.8838466835562104
+DAE,poisson_50,sintético,poisson_50,0,Confocal_BPAE_B,36.02296263254048,0.9541802159355388
+DAE,poisson_50,sintético,poisson_50,1,Confocal_BPAE_G,29.886005076905736,0.714528287324172
+DAE,poisson_50,sintético,poisson_50,2,Confocal_BPAE_R,32.804067403419424,0.8458227521850717
+DAE,poisson_50,sintético,poisson_50,3,Confocal_FISH,32.24839841153799,0.8960142079121255
+DAE,poisson_50,sintético,poisson_50,4,Confocal_MICE,34.63020533282055,0.9393377642782806
+DAE,poisson_50,sintético,poisson_50,5,TwoPhoton_BPAE_B,34.06479424191374,0.9221835117964322
+DAE,poisson_50,sintético,poisson_50,6,TwoPhoton_BPAE_G,30.92494843894019,0.6984718483556361
+DAE,poisson_50,sintético,poisson_50,7,TwoPhoton_BPAE_R,36.041638751486616,0.8595787442542125
+DAE,poisson_50,sintético,poisson_50,8,TwoPhoton_MICE,32.37759884285014,0.906661234076992
+DAE,poisson_50,sintético,poisson_50,9,WideField_BPAE_B,38.0832393513031,0.9385200453870267
+DAE,poisson_50,sintético,poisson_50,10,WideField_BPAE_G,34.67430398488127,0.844706841049217
+DAE,poisson_50,sintético,poisson_50,11,WideField_BPAE_R,38.79166438018038,0.9377419365884139
+DAE,poisson_20,sintético,poisson_50,0,Confocal_BPAE_B,35.6413693338149,0.9490999657305621
+DAE,poisson_20,sintético,poisson_50,1,Confocal_BPAE_G,29.48849536809164,0.691342077504162
+DAE,poisson_20,sintético,poisson_50,2,Confocal_BPAE_R,32.41763518411944,0.8298230297205796
+DAE,poisson_20,sintético,poisson_50,3,Confocal_FISH,31.68568591923438,0.8843734643196155
+DAE,poisson_20,sintético,poisson_50,4,Confocal_MICE,34.00787882623996,0.9342950585232664
+DAE,poisson_20,sintético,poisson_50,5,TwoPhoton_BPAE_B,33.627675943506034,0.9160782413701503
+DAE,poisson_20,sintético,poisson_50,6,TwoPhoton_BPAE_G,30.56835770819704,0.6730543381555911
+DAE,poisson_20,sintético,poisson_50,7,TwoPhoton_BPAE_R,35.200103418532734,0.834947678744914
+DAE,poisson_20,sintético,poisson_50,8,TwoPhoton_MICE,31.776245434128235,0.9023092635637738
+DAE,poisson_20,sintético,poisson_50,9,WideField_BPAE_B,38.06567904683853,0.940727242276828
+DAE,poisson_20,sintético,poisson_50,10,WideField_BPAE_G,34.13090115062364,0.825197955739853
+DAE,poisson_20,sintético,poisson_50,11,WideField_BPAE_R,37.872730725702695,0.9300277633503732
+DAE,poisson_5,sintético,poisson_50,0,Confocal_BPAE_B,34.65279897144005,0.9399441264808361
+DAE,poisson_5,sintético,poisson_50,1,Confocal_BPAE_G,28.552177212130726,0.6404784285017919
+DAE,poisson_5,sintético,poisson_50,2,Confocal_BPAE_R,31.295241549461533,0.7797528739833727
+DAE,poisson_5,sintético,poisson_50,3,Confocal_FISH,30.677485527450997,0.8565000587858533
+DAE,poisson_5,sintético,poisson_50,4,Confocal_MICE,32.8866993729802,0.9166229807317375
+DAE,poisson_5,sintético,poisson_50,5,TwoPhoton_BPAE_B,31.680112663858687,0.8985244363997094
+DAE,poisson_5,sintético,poisson_50,6,TwoPhoton_BPAE_G,29.416985149195483,0.6210337154231366
+DAE,poisson_5,sintético,poisson_50,7,TwoPhoton_BPAE_R,33.46751042827674,0.8006825643205153
+DAE,poisson_5,sintético,poisson_50,8,TwoPhoton_MICE,30.518113493335584,0.8881037847023976
+DAE,poisson_5,sintético,poisson_50,9,WideField_BPAE_B,34.10116332941553,0.9333510746383132
+DAE,poisson_5,sintético,poisson_50,10,WideField_BPAE_G,31.487501358985554,0.7723016131291539
+DAE,poisson_5,sintético,poisson_50,11,WideField_BPAE_R,33.97468713835552,0.8994595671728649
+Ruidosa (sin procesar),-,sintético,poisson_20,0,Confocal_BPAE_B,25.834347013914428,0.4496956298734602
+Ruidosa (sin procesar),-,sintético,poisson_20,1,Confocal_BPAE_G,22.790466555681466,0.40667709244447187
+Ruidosa (sin procesar),-,sintético,poisson_20,2,Confocal_BPAE_R,26.63367719165151,0.5102227174381582
+Ruidosa (sin procesar),-,sintético,poisson_20,3,Confocal_FISH,24.20315899256873,0.43930193237476645
+Ruidosa (sin procesar),-,sintético,poisson_20,4,Confocal_MICE,24.50075632607273,0.3798359099215381
+Ruidosa (sin procesar),-,sintético,poisson_20,5,TwoPhoton_BPAE_B,22.234530075708857,0.24551755623186425
+Ruidosa (sin procesar),-,sintético,poisson_20,6,TwoPhoton_BPAE_G,21.862850855373498,0.3049441083334961
+Ruidosa (sin procesar),-,sintético,poisson_20,7,TwoPhoton_BPAE_R,25.59506419382002,0.3514988385466231
+Ruidosa (sin procesar),-,sintético,poisson_20,8,TwoPhoton_MICE,22.38392296619512,0.23158797739393963
+Ruidosa (sin procesar),-,sintético,poisson_20,9,WideField_BPAE_B,20.085740391118925,0.14783476058384223
+Ruidosa (sin procesar),-,sintético,poisson_20,10,WideField_BPAE_G,19.890315983814276,0.16681242394445017
+Ruidosa (sin procesar),-,sintético,poisson_20,11,WideField_BPAE_R,22.047106072306697,0.19342743925229156
+Filtro gaussiano,-,sintético,poisson_20,0,Confocal_BPAE_B,36.14507882320042,0.9339206809417399
+Filtro gaussiano,-,sintético,poisson_20,1,Confocal_BPAE_G,30.25951414585563,0.772392568305437
+Filtro gaussiano,-,sintético,poisson_20,2,Confocal_BPAE_R,33.973519206295975,0.8765724264374544
+Filtro gaussiano,-,sintético,poisson_20,3,Confocal_FISH,32.000665059132785,0.884893104117059
+Filtro gaussiano,-,sintético,poisson_20,4,Confocal_MICE,34.292238361524994,0.9184035061558417
+Filtro gaussiano,-,sintético,poisson_20,5,TwoPhoton_BPAE_B,33.356860386663115,0.8670477533232248
+Filtro gaussiano,-,sintético,poisson_20,6,TwoPhoton_BPAE_G,31.37382327548432,0.7497175207940111
+Filtro gaussiano,-,sintético,poisson_20,7,TwoPhoton_BPAE_R,36.32931152791953,0.8701943403630823
+Filtro gaussiano,-,sintético,poisson_20,8,TwoPhoton_MICE,31.664147649527273,0.8398109033602094
+Filtro gaussiano,-,sintético,poisson_20,9,WideField_BPAE_B,33.68179636791349,0.8262424670951272
+Filtro gaussiano,-,sintético,poisson_20,10,WideField_BPAE_G,32.992406444082484,0.804435229779378
+Filtro gaussiano,-,sintético,poisson_20,11,WideField_BPAE_R,35.68273965335388,0.8703900638201963
+Filtro de mediana,-,sintético,poisson_20,0,Confocal_BPAE_B,31.346771849932537,0.4066086334052026
+Filtro de mediana,-,sintético,poisson_20,1,Confocal_BPAE_G,28.10606012639688,0.6114267207933621
+Filtro de mediana,-,sintético,poisson_20,2,Confocal_BPAE_R,30.700439778262382,0.48222596271612195
+Filtro de mediana,-,sintético,poisson_20,3,Confocal_FISH,29.167325675213892,0.5689975180124954
+Filtro de mediana,-,sintético,poisson_20,4,Confocal_MICE,30.299435486595286,0.6706305205550549
+Filtro de mediana,-,sintético,poisson_20,5,TwoPhoton_BPAE_B,30.37766861583382,0.7284190811462662
+Filtro de mediana,-,sintético,poisson_20,6,TwoPhoton_BPAE_G,28.85098969630301,0.6144863948187492
+Filtro de mediana,-,sintético,poisson_20,7,TwoPhoton_BPAE_R,31.495228465774225,0.6434367852802483
+Filtro de mediana,-,sintético,poisson_20,8,TwoPhoton_MICE,29.406141649735,0.6697754506028886
+Filtro de mediana,-,sintético,poisson_20,9,WideField_BPAE_B,30.120228083058013,0.6641475504521768
+Filtro de mediana,-,sintético,poisson_20,10,WideField_BPAE_G,29.69292359492667,0.6488658507563075
+Filtro de mediana,-,sintético,poisson_20,11,WideField_BPAE_R,31.085549764187164,0.6834054866620483
+DAE,gaussian_0.05,sintético,poisson_20,0,Confocal_BPAE_B,35.29370668227531,0.9548159470735454
+DAE,gaussian_0.05,sintético,poisson_20,1,Confocal_BPAE_G,29.24486889599191,0.6997427031162013
+DAE,gaussian_0.05,sintético,poisson_20,2,Confocal_BPAE_R,32.35539703814112,0.8412329943489052
+DAE,gaussian_0.05,sintético,poisson_20,3,Confocal_FISH,31.484203535487314,0.8877901671610762
+DAE,gaussian_0.05,sintético,poisson_20,4,Confocal_MICE,33.66505442628301,0.9338505897520994
+DAE,gaussian_0.05,sintético,poisson_20,5,TwoPhoton_BPAE_B,32.818746824633024,0.9030398494341396
+DAE,gaussian_0.05,sintético,poisson_20,6,TwoPhoton_BPAE_G,30.00378926399509,0.6796490575232197
+DAE,gaussian_0.05,sintético,poisson_20,7,TwoPhoton_BPAE_R,35.37818951737365,0.8496818116583719
+DAE,gaussian_0.05,sintético,poisson_20,8,TwoPhoton_MICE,31.355581934279442,0.8846518641645773
+DAE,gaussian_0.05,sintético,poisson_20,9,WideField_BPAE_B,33.03610656412023,0.892223302366312
+DAE,gaussian_0.05,sintético,poisson_20,10,WideField_BPAE_G,31.419290786662568,0.8030682812520176
+DAE,gaussian_0.05,sintético,poisson_20,11,WideField_BPAE_R,35.5154729174216,0.9089333205791583
+DAE,gaussian_0.1,sintético,poisson_20,0,Confocal_BPAE_B,35.4279536912571,0.948154162142869
+DAE,gaussian_0.1,sintético,poisson_20,1,Confocal_BPAE_G,29.24177016422624,0.6749830060868154
+DAE,gaussian_0.1,sintético,poisson_20,2,Confocal_BPAE_R,31.815125632043625,0.7953836326652891
+DAE,gaussian_0.1,sintético,poisson_20,3,Confocal_FISH,31.450751796997828,0.8731136661939689
+DAE,gaussian_0.1,sintético,poisson_20,4,Confocal_MICE,33.670334784145965,0.9293772472267833
+DAE,gaussian_0.1,sintético,poisson_20,5,TwoPhoton_BPAE_B,33.48460265499836,0.9198274593565392
+DAE,gaussian_0.1,sintético,poisson_20,6,TwoPhoton_BPAE_G,30.257559737316928,0.6625673691592472
+DAE,gaussian_0.1,sintético,poisson_20,7,TwoPhoton_BPAE_R,34.20263838678667,0.8099433629884558
+DAE,gaussian_0.1,sintético,poisson_20,8,TwoPhoton_MICE,32.00605582418562,0.9021029464833932
+DAE,gaussian_0.1,sintético,poisson_20,9,WideField_BPAE_B,35.736636491331794,0.9244173669480867
+DAE,gaussian_0.1,sintético,poisson_20,10,WideField_BPAE_G,33.48880054813859,0.8189888088813553
+DAE,gaussian_0.1,sintético,poisson_20,11,WideField_BPAE_R,37.05807276056982,0.9230038513370666
+DAE,gaussian_0.2,sintético,poisson_20,0,Confocal_BPAE_B,34.41739802326309,0.8962908636121866
+DAE,gaussian_0.2,sintético,poisson_20,1,Confocal_BPAE_G,27.811974195412617,0.5933619425730164
+DAE,gaussian_0.2,sintético,poisson_20,2,Confocal_BPAE_R,29.954362399136553,0.7384179229841226
+DAE,gaussian_0.2,sintético,poisson_20,3,Confocal_FISH,30.111876819745852,0.8204697670572826
+DAE,gaussian_0.2,sintético,poisson_20,4,Confocal_MICE,32.30350779097706,0.9016808563395892
+DAE,gaussian_0.2,sintético,poisson_20,5,TwoPhoton_BPAE_B,32.46154268074809,0.9090173951553445
+DAE,gaussian_0.2,sintético,poisson_20,6,TwoPhoton_BPAE_G,28.935155354786943,0.5970506339513388
+DAE,gaussian_0.2,sintético,poisson_20,7,TwoPhoton_BPAE_R,32.90978660739336,0.7890919117928709
+DAE,gaussian_0.2,sintético,poisson_20,8,TwoPhoton_MICE,30.363071496930935,0.8846789024163968
+DAE,gaussian_0.2,sintético,poisson_20,9,WideField_BPAE_B,36.88341221271362,0.9361798155086142
+DAE,gaussian_0.2,sintético,poisson_20,10,WideField_BPAE_G,31.82602243381031,0.7654787542694914
+DAE,gaussian_0.2,sintético,poisson_20,11,WideField_BPAE_R,33.74828409621068,0.8866967197787443
+DAE,poisson_50,sintético,poisson_20,0,Confocal_BPAE_B,35.325222194672506,0.9459347054666521
+DAE,poisson_50,sintético,poisson_20,1,Confocal_BPAE_G,29.426201059541754,0.7008125250237229
+DAE,poisson_50,sintético,poisson_20,2,Confocal_BPAE_R,32.51229847595809,0.8449064318972048
+DAE,poisson_50,sintético,poisson_20,3,Confocal_FISH,31.59532527149687,0.8826080820482448
+DAE,poisson_50,sintético,poisson_20,4,Confocal_MICE,33.481655365149706,0.9158610783977775
+DAE,poisson_50,sintético,poisson_20,5,TwoPhoton_BPAE_B,32.60694526973818,0.8800020169890685
+DAE,poisson_50,sintético,poisson_20,6,TwoPhoton_BPAE_G,30.286265482156086,0.6808643854648967
+DAE,poisson_50,sintético,poisson_20,7,TwoPhoton_BPAE_R,34.94974725619491,0.8407819303885671
+DAE,poisson_50,sintético,poisson_20,8,TwoPhoton_MICE,31.648149051361155,0.8980406319891413
+DAE,poisson_50,sintético,poisson_20,9,WideField_BPAE_B,35.064808169906016,0.9118224033392401
+DAE,poisson_50,sintético,poisson_20,10,WideField_BPAE_G,32.470148680810524,0.8120813899482613
+DAE,poisson_50,sintético,poisson_20,11,WideField_BPAE_R,35.73566142158613,0.9062845419722879
+DAE,poisson_20,sintético,poisson_20,0,Confocal_BPAE_B,35.25852329403853,0.9473441258572247
+DAE,poisson_20,sintético,poisson_20,1,Confocal_BPAE_G,29.27369701977161,0.6874586105772345
+DAE,poisson_20,sintético,poisson_20,2,Confocal_BPAE_R,32.31615453043187,0.8321063238873504
+DAE,poisson_20,sintético,poisson_20,3,Confocal_FISH,31.37592529868141,0.8809602641957021
+DAE,poisson_20,sintético,poisson_20,4,Confocal_MICE,33.59227518237194,0.9300103729910345
+DAE,poisson_20,sintético,poisson_20,5,TwoPhoton_BPAE_B,33.3638091453454,0.9153880524168055
+DAE,poisson_20,sintético,poisson_20,6,TwoPhoton_BPAE_G,30.33977795542107,0.6694973322805455
+DAE,poisson_20,sintético,poisson_20,7,TwoPhoton_BPAE_R,35.43619366066618,0.8439775233893464
+DAE,poisson_20,sintético,poisson_20,8,TwoPhoton_MICE,31.580665828324108,0.9005545016874235
+DAE,poisson_20,sintético,poisson_20,9,WideField_BPAE_B,36.816465384113435,0.9311305136218186
+DAE,poisson_20,sintético,poisson_20,10,WideField_BPAE_G,33.25975700123682,0.8131463546372096
+DAE,poisson_20,sintético,poisson_20,11,WideField_BPAE_R,37.35084791954348,0.9253698425528338
+DAE,poisson_5,sintético,poisson_20,0,Confocal_BPAE_B,34.73968871316577,0.9415875598371526
+DAE,poisson_5,sintético,poisson_20,1,Confocal_BPAE_G,28.618882702204964,0.6403767357619505
+DAE,poisson_5,sintético,poisson_20,2,Confocal_BPAE_R,31.377138888219402,0.7853355910368451
+DAE,poisson_5,sintético,poisson_20,3,Confocal_FISH,30.690036574300454,0.8584404929491364
+DAE,poisson_5,sintético,poisson_20,4,Confocal_MICE,32.83059198517555,0.9194915586426438
+DAE,poisson_5,sintético,poisson_20,5,TwoPhoton_BPAE_B,32.25285786187206,0.9052100156801114
+DAE,poisson_5,sintético,poisson_20,6,TwoPhoton_BPAE_G,29.47784850606787,0.6197786861288348
+DAE,poisson_5,sintético,poisson_20,7,TwoPhoton_BPAE_R,33.7940829771621,0.8045481853132668
+DAE,poisson_5,sintético,poisson_20,8,TwoPhoton_MICE,30.740861784244053,0.8917536201933205
+DAE,poisson_5,sintético,poisson_20,9,WideField_BPAE_B,35.35187527754469,0.933691981278734
+DAE,poisson_5,sintético,poisson_20,10,WideField_BPAE_G,31.80264401549863,0.7734478838552645
+DAE,poisson_5,sintético,poisson_20,11,WideField_BPAE_R,34.741013894628445,0.9017838250598279
+Ruidosa (sin procesar),-,sintético,poisson_5,0,Confocal_BPAE_B,20.001308671943864,0.17953824903533216
+Ruidosa (sin procesar),-,sintético,poisson_5,1,Confocal_BPAE_G,16.79486836560566,0.16064098258692674
+Ruidosa (sin procesar),-,sintético,poisson_5,2,Confocal_BPAE_R,20.6045280710032,0.21674118273534593
+Ruidosa (sin procesar),-,sintético,poisson_5,3,Confocal_FISH,18.247080092196068,0.17435654358806657
+Ruidosa (sin procesar),-,sintético,poisson_5,4,Confocal_MICE,18.585138599917656,0.14437111689740717
+Ruidosa (sin procesar),-,sintético,poisson_5,5,TwoPhoton_BPAE_B,16.538355480142,0.08252291635413284
+Ruidosa (sin procesar),-,sintético,poisson_5,6,TwoPhoton_BPAE_G,15.851157251486578,0.1033790741782606
+Ruidosa (sin procesar),-,sintético,poisson_5,7,TwoPhoton_BPAE_R,19.565675668478736,0.12196995703338075
+Ruidosa (sin procesar),-,sintético,poisson_5,8,TwoPhoton_MICE,16.454957637547928,0.08287702483386832
+Ruidosa (sin procesar),-,sintético,poisson_5,9,WideField_BPAE_B,14.469475842296735,0.044299154265723575
+Ruidosa (sin procesar),-,sintético,poisson_5,10,WideField_BPAE_G,13.933512664494192,0.04935033342625661
+Ruidosa (sin procesar),-,sintético,poisson_5,11,WideField_BPAE_R,16.059845267751527,0.0577468324466811
+Filtro gaussiano,-,sintético,poisson_5,0,Confocal_BPAE_B,33.19915959567473,0.9100711684736186
+Filtro gaussiano,-,sintético,poisson_5,1,Confocal_BPAE_G,27.531905685138582,0.6311222578759565
+Filtro gaussiano,-,sintético,poisson_5,2,Confocal_BPAE_R,31.278896658904223,0.7824327772863644
+Filtro gaussiano,-,sintético,poisson_5,3,Confocal_FISH,28.447436293852896,0.8088462160985821
+Filtro gaussiano,-,sintético,poisson_5,4,Confocal_MICE,29.757721397291274,0.8850099218337781
+Filtro gaussiano,-,sintético,poisson_5,5,TwoPhoton_BPAE_B,31.00507141823372,0.86801251406846
+Filtro gaussiano,-,sintético,poisson_5,6,TwoPhoton_BPAE_G,29.316243248568576,0.6342097788847472
+Filtro gaussiano,-,sintético,poisson_5,7,TwoPhoton_BPAE_R,34.29978539556394,0.8162139580626253
+Filtro gaussiano,-,sintético,poisson_5,8,TwoPhoton_MICE,28.36333888048983,0.8343893697412498
+Filtro gaussiano,-,sintético,poisson_5,9,WideField_BPAE_B,32.838631511769485,0.8714469576877569
+Filtro gaussiano,-,sintético,poisson_5,10,WideField_BPAE_G,31.163366396365042,0.7624415394655769
+Filtro gaussiano,-,sintético,poisson_5,11,WideField_BPAE_R,34.182516068698455,0.8783643941449467
+Filtro de mediana,-,sintético,poisson_5,0,Confocal_BPAE_B,27.700215522615107,0.20409320536505515
+Filtro de mediana,-,sintético,poisson_5,1,Confocal_BPAE_G,20.82347008889129,0.15343455708535658
+Filtro de mediana,-,sintético,poisson_5,2,Confocal_BPAE_R,24.75428734907087,0.17183572518291665
+Filtro de mediana,-,sintético,poisson_5,3,Confocal_FISH,23.340865609256237,0.18406872397466492
+Filtro de mediana,-,sintético,poisson_5,4,Confocal_MICE,24.405711676176697,0.14634051443276386
+Filtro de mediana,-,sintético,poisson_5,5,TwoPhoton_BPAE_B,21.921596877548644,0.08738795827917527
+Filtro de mediana,-,sintético,poisson_5,6,TwoPhoton_BPAE_G,20.328217681391912,0.15509548085665548
+Filtro de mediana,-,sintético,poisson_5,7,TwoPhoton_BPAE_R,24.307254917655598,0.046518631472062456
+Filtro de mediana,-,sintético,poisson_5,8,TwoPhoton_MICE,20.13980341148221,0.09295985207577012
+Filtro de mediana,-,sintético,poisson_5,9,WideField_BPAE_B,20.192720525784598,0.21907279708161081
+Filtro de mediana,-,sintético,poisson_5,10,WideField_BPAE_G,22.84244160845477,0.42969284774840133
+Filtro de mediana,-,sintético,poisson_5,11,WideField_BPAE_R,21.36801137437892,0.1602193717670077
+DAE,gaussian_0.05,sintético,poisson_5,0,Confocal_BPAE_B,30.647630497131367,0.8785862361443574
+DAE,gaussian_0.05,sintético,poisson_5,1,Confocal_BPAE_G,26.440466600190653,0.606962596332141
+DAE,gaussian_0.05,sintético,poisson_5,2,Confocal_BPAE_R,30.185031362341036,0.7832947915696199
+DAE,gaussian_0.05,sintético,poisson_5,3,Confocal_FISH,27.998110946548316,0.7914197584999806
+DAE,gaussian_0.05,sintético,poisson_5,4,Confocal_MICE,28.952682403735142,0.791090799029187
+DAE,gaussian_0.05,sintético,poisson_5,5,TwoPhoton_BPAE_B,27.474091543819327,0.6873268790584002
+DAE,gaussian_0.05,sintético,poisson_5,6,TwoPhoton_BPAE_G,26.424512796166994,0.5615441032530595
+DAE,gaussian_0.05,sintético,poisson_5,7,TwoPhoton_BPAE_R,30.408519905209126,0.7114772182623366
+DAE,gaussian_0.05,sintético,poisson_5,8,TwoPhoton_MICE,27.395402546436216,0.6755154614381366
+DAE,gaussian_0.05,sintético,poisson_5,9,WideField_BPAE_B,26.63807125571244,0.6359850128951688
+DAE,gaussian_0.05,sintético,poisson_5,10,WideField_BPAE_G,24.79581963188661,0.6071832252940268
+DAE,gaussian_0.05,sintético,poisson_5,11,WideField_BPAE_R,27.97869705282981,0.6904185494350356
+DAE,gaussian_0.1,sintético,poisson_5,0,Confocal_BPAE_B,32.67265451573241,0.9352001057646087
+DAE,gaussian_0.1,sintético,poisson_5,1,Confocal_BPAE_G,27.699830058688054,0.6388895679629093
+DAE,gaussian_0.1,sintético,poisson_5,2,Confocal_BPAE_R,31.06824230602801,0.8029078733859654
+DAE,gaussian_0.1,sintético,poisson_5,3,Confocal_FISH,29.43816079447589,0.8472966721689471
+DAE,gaussian_0.1,sintético,poisson_5,4,Confocal_MICE,31.22854591125703,0.9043743497160541
+DAE,gaussian_0.1,sintético,poisson_5,5,TwoPhoton_BPAE_B,29.598805912998696,0.8239532098759572
+DAE,gaussian_0.1,sintético,poisson_5,6,TwoPhoton_BPAE_G,28.190950215925568,0.6035284162967465
+DAE,gaussian_0.1,sintético,poisson_5,7,TwoPhoton_BPAE_R,33.396342096767874,0.8053217481856345
+DAE,gaussian_0.1,sintético,poisson_5,8,TwoPhoton_MICE,29.238165330814518,0.7776238624188299
+DAE,gaussian_0.1,sintético,poisson_5,9,WideField_BPAE_B,29.143215915955388,0.7510475571678201
+DAE,gaussian_0.1,sintético,poisson_5,10,WideField_BPAE_G,28.10678211304072,0.6554765550812476
+DAE,gaussian_0.1,sintético,poisson_5,11,WideField_BPAE_R,31.328035179509612,0.7948164788078369
+DAE,gaussian_0.2,sintético,poisson_5,0,Confocal_BPAE_B,33.52077016357052,0.9158153962499703
+DAE,gaussian_0.2,sintético,poisson_5,1,Confocal_BPAE_G,27.92110554074352,0.6104372346885377
+DAE,gaussian_0.2,sintético,poisson_5,2,Confocal_BPAE_R,30.366964563458275,0.7554883336777206
+DAE,gaussian_0.2,sintético,poisson_5,3,Confocal_FISH,29.64362581193842,0.8283285820804535
+DAE,gaussian_0.2,sintético,poisson_5,4,Confocal_MICE,31.56955657679672,0.9035897775335532
+DAE,gaussian_0.2,sintético,poisson_5,5,TwoPhoton_BPAE_B,31.74234803958841,0.908960245119005
+DAE,gaussian_0.2,sintético,poisson_5,6,TwoPhoton_BPAE_G,29.06560501235649,0.6117198379390957
+DAE,gaussian_0.2,sintético,poisson_5,7,TwoPhoton_BPAE_R,33.26533088235758,0.7936092617707619
+DAE,gaussian_0.2,sintético,poisson_5,8,TwoPhoton_MICE,30.465379996317544,0.888160066746566
+DAE,gaussian_0.2,sintético,poisson_5,9,WideField_BPAE_B,33.5255213872675,0.9077225891384594
+DAE,gaussian_0.2,sintético,poisson_5,10,WideField_BPAE_G,31.213117763066958,0.7616804328761758
+DAE,gaussian_0.2,sintético,poisson_5,11,WideField_BPAE_R,34.0547164304094,0.891873391740955
+DAE,poisson_50,sintético,poisson_5,0,Confocal_BPAE_B,31.06157368301194,0.8064254593724625
+DAE,poisson_50,sintético,poisson_5,1,Confocal_BPAE_G,27.183401863518178,0.6085184491093871
+DAE,poisson_50,sintético,poisson_5,2,Confocal_BPAE_R,30.391891148569684,0.7519180755914487
+DAE,poisson_50,sintético,poisson_5,3,Confocal_FISH,28.596088796550724,0.7531266840309797
+DAE,poisson_50,sintético,poisson_5,4,Confocal_MICE,29.306713984333417,0.7324215516230788
+DAE,poisson_50,sintético,poisson_5,5,TwoPhoton_BPAE_B,29.091286984602135,0.7263980801042966
+DAE,poisson_50,sintético,poisson_5,6,TwoPhoton_BPAE_G,27.409764390236873,0.5728580619468662
+DAE,poisson_50,sintético,poisson_5,7,TwoPhoton_BPAE_R,30.957519243756813,0.6779587277104037
+DAE,poisson_50,sintético,poisson_5,8,TwoPhoton_MICE,28.48683511267079,0.7021666691313823
+DAE,poisson_50,sintético,poisson_5,9,WideField_BPAE_B,28.176292896831132,0.6662322766104344
+DAE,poisson_50,sintético,poisson_5,10,WideField_BPAE_G,27.146670375690075,0.6347309392608876
+DAE,poisson_50,sintético,poisson_5,11,WideField_BPAE_R,29.809200305813498,0.7211013896075197
+DAE,poisson_20,sintético,poisson_5,0,Confocal_BPAE_B,32.175590314034714,0.8739676272592108
+DAE,poisson_20,sintético,poisson_5,1,Confocal_BPAE_G,27.60258458887094,0.6322774918440589
+DAE,poisson_20,sintético,poisson_5,2,Confocal_BPAE_R,30.785451799461242,0.7824327782376298
+DAE,poisson_20,sintético,poisson_5,3,Confocal_FISH,29.21322187365093,0.8067718792971946
+DAE,poisson_20,sintético,poisson_5,4,Confocal_MICE,30.12674944188159,0.8258911943613044
+DAE,poisson_20,sintético,poisson_5,5,TwoPhoton_BPAE_B,29.918424172790377,0.8141136244403694
+DAE,poisson_20,sintético,poisson_5,6,TwoPhoton_BPAE_G,28.200219412845588,0.606913910836565
+DAE,poisson_20,sintético,poisson_5,7,TwoPhoton_BPAE_R,31.795293182374486,0.7575596934831547
+DAE,poisson_20,sintético,poisson_5,8,TwoPhoton_MICE,29.1905784980679,0.7951234971257126
+DAE,poisson_20,sintético,poisson_5,9,WideField_BPAE_B,30.023502075849425,0.773826480795717
+DAE,poisson_20,sintético,poisson_5,10,WideField_BPAE_G,28.684647714400935,0.6836245816572877
+DAE,poisson_20,sintético,poisson_5,11,WideField_BPAE_R,31.205731998082467,0.7988185661087569
+DAE,poisson_5,sintético,poisson_5,0,Confocal_BPAE_B,34.08485648358518,0.934763746609679
+DAE,poisson_5,sintético,poisson_5,1,Confocal_BPAE_G,28.417754512148377,0.6465568454061785
+DAE,poisson_5,sintético,poisson_5,2,Confocal_BPAE_R,31.376917047102953,0.7939187664689573
+DAE,poisson_5,sintético,poisson_5,3,Confocal_FISH,30.115051900080122,0.8504785139039963
+DAE,poisson_5,sintético,poisson_5,4,Confocal_MICE,31.985845217480886,0.9145011719693903
+DAE,poisson_5,sintético,poisson_5,5,TwoPhoton_BPAE_B,32.157785812375124,0.9057957841044628
+DAE,poisson_5,sintético,poisson_5,6,TwoPhoton_BPAE_G,29.41060471484398,0.6291695917381104
+DAE,poisson_5,sintético,poisson_5,7,TwoPhoton_BPAE_R,34.26452552795099,0.8131734672129718
+DAE,poisson_5,sintético,poisson_5,8,TwoPhoton_MICE,30.569209523339197,0.8907231725782897
+DAE,poisson_5,sintético,poisson_5,9,WideField_BPAE_B,35.34246385595479,0.925104510602302
+DAE,poisson_5,sintético,poisson_5,10,WideField_BPAE_G,31.43819373523297,0.7653107397670608
+DAE,poisson_5,sintético,poisson_5,11,WideField_BPAE_R,34.652327535198594,0.8964005577755202
