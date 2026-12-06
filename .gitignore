@@ -20,6 +20,8 @@ data/
 outputs/checkpoints/
 *.pt
 *.pth
+# Paquetes de resultados descargados de Colab (su contenido se versiona en outputs/)
+*.zip
 
 # Sistema operativo y editores
 .DS_Store
