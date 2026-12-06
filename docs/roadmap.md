@@ -34,7 +34,7 @@ Convención de commits: `tipo(ámbito): descripción`, por ejemplo `feat(data): 
 
 | # | Subetapa | Criterio de aceptación | Estado |
 |---|---|---|---|
-| 2.1 | Ruido gaussiano y de Poisson | Tests de media, varianza (Var = λ en Poisson), rango y reproducibilidad | ⬜ |
+| 2.1 | Ruido gaussiano y de Poisson | Tests de media, varianza (Var = λ en Poisson), rango y reproducibilidad | ✅ |
 | 2.2 | Calibración de niveles | Tabla del PSNR de entrada por condición; figura comparativa | ⬜ |
 
 ## Etapa 3. Modelo
