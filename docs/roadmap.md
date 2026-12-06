@@ -49,7 +49,7 @@ Convención de commits: `tipo(ámbito): descripción`, por ejemplo `feat(data): 
 | # | Subetapa | Criterio de aceptación | Estado |
 |---|---|---|---|
 | 4.1 | Bucle de entrenamiento: precisión mixta, validación, registro y checkpoints | Test de extremo a extremo; historial en CSV | ✅ |
-| 4.2 | Entrenamiento completo por tipo y nivel de ruido (Colab GPU) | Un modelo guardado por condición | 🟡 |
+| 4.2 | Entrenamiento completo por tipo y nivel de ruido (Colab GPU) | Un modelo guardado por condición | ✅ |
 
 ## Etapa 5. Evaluación
 
