@@ -45,3 +45,8 @@ target-version = "py310"
 # E/F: errores de estilo y de lógica; I: orden de imports; B: errores frecuentes;
 # UP: sintaxis moderna de Python; NPY: buenas prácticas de NumPy.
 select = ["E", "F", "I", "B", "UP", "NPY"]
+
+[tool.ruff.lint.isort]
+# Declarar el paquete propio evita que el orden de imports dependa de cómo
+# detecte ruff los paquetes en cada entorno (local frente a CI).
+known-first-party = ["dae_microscopy"]
