@@ -57,7 +57,7 @@ Convención de commits: `tipo(ámbito): descripción`, por ejemplo `feat(data): 
 |---|---|---|---|
 | 5.1 | Métricas (PSNR, SSIM), baselines ajustados en validación y latencia | Tests de métricas sobre casos conocidos | ✅ |
 | 5.2 | Pipeline de evaluación y figuras | Test de integración del pipeline completo | ✅ |
-| 5.3 | Ejecución de la evaluación: tabla principal, generalización y ruido real | CSV con media ± desviación estándar en `outputs/results/` | 🟡 |
+| 5.3 | Ejecución de la evaluación: tabla principal, generalización y ruido real | CSV con media ± desviación estándar en `outputs/results/` | ✅ |
 | 5.4 | Análisis cualitativo: ejemplos, mapas de error y fallos | Figuras finales en `outputs/figures/` | 🟡 |
 
 ## Etapa 6. Comunicación de resultados
