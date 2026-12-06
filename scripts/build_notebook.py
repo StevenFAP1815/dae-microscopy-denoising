@@ -281,7 +281,52 @@ files.download(archive)
 md("""
 ## 7. Interpretación de los resultados
 
-*Esta sección se completa con el análisis de los resultados obtenidos.*
+Las cifras son del campo de visión de prueba (12 imágenes, una por configuración), que no se usó
+para entrenar ni para ajustar ningún parámetro.
+
+**1. El DAE aporta más cuanto peor es la señal.** Con ruido sintético fuerte supera al mejor filtro
+clásico ajustado: +1,9 dB de PSNR con gaussiano σ = 0,20 (32,0 frente a 30,2 dB) y +1,2 dB con
+Poisson peak = 5 (32,1 frente a 30,9 dB). El SSIM, que mide la estructura, mejora en la misma
+dirección (+0,08 y +0,03). Con ruido débil empata (gaussiano σ = 0,05) o pierde por poco (Poisson
+peak = 50: −0,6 dB). Cuando el ruido es leve, un filtro bien ajustado ya está cerca del óptimo.
+
+**2. La calidad del DAE tiene un techo de unos 34,5 dB.** Con el ruido real, la entrada sin
+procesar mejora de 27,0 a 39,4 dB al promediar capturas, pero la salida del DAE solo sube de 32,5
+a 34,5 dB. Con el promedio de 16 capturas, el DAE deja la imagen peor que la entrada. Los mapas
+de error (figuras 09) muestran la causa visible: el fondo queda casi perfecto, pero la textura fina
+del interior de los núcleos se suaviza, y ahí se concentra el error. Para la biología importa,
+porque esa textura corresponde a la cromatina.
+
+**3. El techo no se debe al número de canales del cuello de botella (sección 8).** Duplicarlos
+(razón de compresión de 0,5 a 1,0) no mejoró ninguna condición: el cambio va de −0,1 a −0,5 dB.
+Con una sola semilla y unos ±2 dB de variación entre imágenes, se interpreta como ausencia de
+efecto. Las explicaciones que siguen abiertas son:
+
+- La **resolución espacial** del código latente, 8 veces menor por lado: el detalle fino perdido
+  no se recupera con más canales.
+- La **pérdida MSE**, que promedia las reconstrucciones posibles y produce salidas suaves.
+- Un **entrenamiento corto**: el PSNR de validación aún subía entre los pasos 3000 y 4000.
+
+**4. Generalización.** Los modelos entrenados con ruido fuerte rinden de forma más estable: el de
+gaussiano σ = 0,20 da entre 31,3 y 32,2 dB en las seis condiciones. Los de ruido débil caen hasta
+unos 28 dB ante ruido fuerte, porque nunca aprendieron a eliminar tanto ruido.
+
+**5. Validación con ruido real.** Ningún modelo vio capturas reales durante el entrenamiento. Aun
+así, con la captura cruda el mejor DAE (el entrenado con gaussiano σ = 0,10) se acerca al filtro
+gaussiano (32,5 frente a 33,0 dB) y lo supera en SSIM (0,846 frente a 0,825). Pero el filtro se
+ajustó con capturas reales del campo de validación, y el DAE no. Con las capturas promediadas, el
+mejor DAE es el de Poisson peak = 50, el ruido sintético más débil, y aun así queda por debajo del
+filtro.
+
+**6. Costo computacional.** Con 1,96 millones de parámetros, la inferencia tarda 19,7 ms por
+imagen de 512 × 512 en una Tesla T4 y 1,3 s en CPU. Cada modelo se entrenó en unos 11 minutos.
+
+**Conclusión práctica.** El DAE es útil como paso de limpieza para imágenes adquiridas con poca luz
+(PSNR de entrada inferior a unos 30 dB), que es justo el caso en que se quiere reducir la dosis de
+luz para no dañar la muestra. Con imágenes de buena calidad conviene no aplicarlo, porque suaviza
+detalle real. Las métricas de imagen no garantizan que se conserve la información biológica: antes
+de usarlo en análisis cuantitativos, habría que comprobarlo con una tarea posterior, como la
+segmentación de núcleos.
 """)
 
 # --------------------------------------------------------------------------- #
