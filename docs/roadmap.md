@@ -26,7 +26,7 @@ Convención de commits: `tipo(ámbito): descripción`, por ejemplo `feat(data): 
 | # | Subetapa | Criterio de aceptación | Estado |
 |---|---|---|---|
 | 1.1 | Descarga y verificación del dataset | Script idempotente; 12 tipos × 20 campos con referencia y 50 capturas | 🟡 |
-| 1.2 | Exploración de datos | Figuras de muestras por tipo e histogramas de intensidad | ⬜ |
+| 1.2 | Exploración de datos | Figuras de muestras por tipo e histogramas de intensidad | 🟡 |
 | 1.3 | División por campo de visión: 18 de entrenamiento, el 20 de validación y el 19 de prueba (oficial) | Test: ningún campo de visión aparece en dos conjuntos | ✅ |
 | 1.4 | Muestreo de parches en GPU con aumento de datos | Tests de forma, rango, reproducibilidad y recortes reales | ✅ |
 
@@ -35,7 +35,7 @@ Convención de commits: `tipo(ámbito): descripción`, por ejemplo `feat(data): 
 | # | Subetapa | Criterio de aceptación | Estado |
 |---|---|---|---|
 | 2.1 | Ruido gaussiano y de Poisson | Tests de media, varianza (Var = λ en Poisson), rango y reproducibilidad | ✅ |
-| 2.2 | Calibración de niveles | Tabla del PSNR de entrada por condición; figura comparativa | ⬜ |
+| 2.2 | Calibración de niveles | Tabla del PSNR de entrada por condición; figura comparativa | 🟡 |
 
 ## Etapa 3. Modelo
 
@@ -56,9 +56,9 @@ Convención de commits: `tipo(ámbito): descripción`, por ejemplo `feat(data): 
 | # | Subetapa | Criterio de aceptación | Estado |
 |---|---|---|---|
 | 5.1 | Métricas (PSNR, SSIM), baselines ajustados en validación y latencia | Tests de métricas sobre casos conocidos | ✅ |
-| 5.2 | Pipeline de evaluación y figuras | Test de integración del pipeline completo | ⬜ |
-| 5.3 | Ejecución de la evaluación: tabla principal, generalización y ruido real | CSV con media ± desviación estándar en `outputs/results/` | ⬜ |
-| 5.4 | Análisis cualitativo: ejemplos, mapas de error y fallos | Figuras finales en `outputs/figures/` | ⬜ |
+| 5.2 | Pipeline de evaluación y figuras | Test de integración del pipeline completo | ✅ |
+| 5.3 | Ejecución de la evaluación: tabla principal, generalización y ruido real | CSV con media ± desviación estándar en `outputs/results/` | 🟡 |
+| 5.4 | Análisis cualitativo: ejemplos, mapas de error y fallos | Figuras finales en `outputs/figures/` | 🟡 |
 
 ## Etapa 6. Comunicación de resultados
 
