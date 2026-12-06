@@ -67,5 +67,5 @@ Convención de commits: `tipo(ámbito): descripción`, por ejemplo `feat(data): 
 |---|---|---|---|
 | 6.1 | Interpretación final en el notebook y el README | Sección de interpretación completa | ✅ |
 | 6.2 | Informe (`report/build_report.js`) | Siete secciones; figuras y tablas generadas desde los resultados guardados | ✅ |
-| 6.3 | Presentación (`presentation/build_presentation.js`) | Diez diapositivas como máximo, coherentes con el informe | ✅ |
+| 6.3 | Presentación (`presentation/build_presentation.js`) | Once diapositivas con la misma estructura de secciones que el informe | ✅ |
 | 6.4 | Verificación final | El notebook corre de cero en un entorno de Colab nuevo | ⬜ |

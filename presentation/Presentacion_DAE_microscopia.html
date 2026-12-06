@@ -107,7 +107,24 @@ svg text{font-family:var(--mono)}
 svg text:not([fill]){fill:var(--ink)}
 svg .hd{font-family:var(--body);font-weight:600}
 
-/* figuras y texto auxiliar */
+/* diapositiva del pipeline: seis etapas numeradas, unidas por flechas, agrupadas en tres fases */
+.phases{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:1.8vw;font-size:.5em;font-weight:750;letter-spacing:.12em;text-transform:uppercase;margin-top:.3em}
+.phases span{border-top:5px solid var(--gold);padding-top:.35em}
+.phases span:nth-child(1){grid-column:span 3}.phases span:nth-child(2){grid-column:span 2;border-color:var(--ink)}.phases span:nth-child(3){border-color:var(--blue)}
+.pipe{list-style:none;padding:0;margin:.9em 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.8vw;font-size:.6em}
+.pipe li{position:relative;border:2px solid var(--ink);border-radius:6px;padding:1.5em .85em .9em;background:#fff;display:grid;gap:.45em;align-content:start;max-width:none}
+.pipe li:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 1.5px);right:calc(-1.8vw - 2px);width:1.8vw;height:3px;background:var(--ink)}
+.pipe li:not(:last-child)::after{content:"";position:absolute;top:calc(50% - 7px);right:calc(-1.8vw - 2px);border-left:11px solid var(--ink);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.pipe .n{position:absolute;top:-.95em;left:.8em;width:1.9em;height:1.9em;border-radius:50%;background:var(--ink);color:var(--gold);font:800 1em/1 var(--mono);display:grid;place-items:center}
+.pipe svg{width:2.8em;height:2.8em;color:var(--ink)}
+.pipe h3{margin:0;font-family:var(--display);font-size:1.15em;font-weight:750;line-height:1.2}
+.pipe p{font-size:.92em;color:var(--muted);max-width:none}
+.pipe li.key{background:var(--ink);color:#fff;box-shadow:6px 6px 0 var(--gold)}
+.pipe li.key svg,.pipe li.key h3{color:var(--gold)}.pipe li.key p{color:#E4E4E4}
+.pipe li.key .n{background:var(--gold);color:var(--ink)}
+.stack{display:flex;flex-wrap:wrap;gap:.5em .6em;align-items:center;background:var(--ink);color:#fff;padding:.7em 1em;border-radius:6px;font-size:.54em;margin-top:1.1em}
+.stack strong{color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-right:.3em}
+.stack span{border:1px solid #5A5A5A;border-radius:999px;padding:.15em .75em}/* figuras y texto auxiliar */
 .fig{margin:0;display:grid;gap:.3em}
 .fig img{width:100%;height:auto;max-height:52vh;object-fit:contain;border:2px solid var(--ink);border-radius:4px;background:#fff}
 .fig.tall img{max-height:60vh}
@@ -166,12 +183,27 @@ td.best{font-weight:750;background:var(--gold)!important}
       <li>Las redes neuronales restauran mejor (Weigert et al., 2018; Zhang et al., 2019), pero suelen usar <b>conexiones de salto</b> como la U-Net (Ronneberger et al., 2015).</li>
     </ul>
     <div style="display:grid;gap:1rem">
-      <p class="note def small"><b>DAE</b>: red que recibe una imagen corrompida y aprende a reconstruir la limpia. Al pasar todo por un cuello de botella, aprende la estructura de los datos en lugar de copiar la entrada (Vincent et al., 2008).</p>
+      <p class="note def small"><b>DAE</b>: red que recibe una imagen corrompida y aprende a reconstruir la limpia. Al pasar todo por un cuello de botella, aprende la estructura de los datos en lugar de copiar la entrada (Vincent et al., 2008). Es una <b>tarea de pretexto autosupervisada</b>: la etiqueta se obtiene del propio dato.</p>
       <p class="note small"><b>Pregunta</b>: ¿hasta dónde llega un DAE puro, sin conexiones de salto, frente a filtros bien ajustados, y lo aprendido con ruido simulado sirve con ruido real?</p>
     </div>
   </div>
 </section>
 
+<!-- ===================================================== 03 · METODOLOGÍA: PIPELINE -->
+<section class="slide">
+  <div class="eyebrow">03 · Metodología</div>
+  <h2>Así se construyó: <span class="hl">el flujo completo</span>, de la captura al resultado</h2>
+  <div class="phases"><span>Preparar los datos</span><span>Aprender</span><span>Medir</span></div>
+  <ol class="pipe">
+    <li><span class="n">1</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="22" height="22" rx="2"/><path d="M10 13V8h22v22h-6"/><path d="M16 8V3h21v21h-5"/><circle cx="15" cy="24" r="4"/></svg><h3>Datos FMD</h3><p>12 configuraciones × 20 campos × 50 capturas. Referencia limpia: promedio de las 50.</p></li>
+    <li><span class="n">2</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="32" height="20" rx="2"/><path d="M27 10v20M31.5 10v20"/></svg><h3>División por campo</h3><p>18 campos para entrenar, el 20 para validar y el 19 solo para la prueba final.</p></li>
+    <li><span class="n">3</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="2"/><g fill="currentColor" stroke="none"><circle cx="11" cy="12" r="1.7"/><circle cx="20" cy="10" r="1.7"/><circle cx="28" cy="14" r="1.7"/><circle cx="14" cy="20" r="1.7"/><circle cx="24" cy="21" r="1.7"/><circle cx="10" cy="28" r="1.7"/><circle cx="19" cy="29" r="1.7"/><circle cx="29" cy="28" r="1.7"/></g></svg><h3>Ruido en la GPU</h3><p>Parches de 128 × 128 con ruido de Poisson o gaussiano, nuevo en cada paso.</p></li>
+    <li class="key"><span class="n">4</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6v28l12-8V14z"/><path d="M36 6v28l-12-8V14z"/><rect x="18" y="16" width="4" height="8" fill="currentColor"/></svg><h3>DAE</h3><p>Codificador → código z (mitad de valores) → decodificador. Sin atajos.</p></li>
+    <li><span class="n">5</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v29h29"/><path d="M10 9c3 14 9 19 22 20"/></svg><h3>Entrenamiento</h3><p>MSE + Adam, 4000 pasos. Un modelo por condición: 6, más 6 de la ablación.</p></li>
+    <li><span class="n">6</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 34h30"/><rect x="9" y="21" width="5" height="13"/><rect x="18" y="14" width="5" height="20"/><rect x="27" y="7" width="5" height="27"/></svg><h3>Evaluación</h3><p>PSNR y SSIM frente a filtros ajustados, ruido real y latencia.</p></li>
+  </ol>
+  <div class="stack"><strong>Herramientas</strong><span>Paquete Python + PyTorch</span><span>Un archivo de configuración</span><span>41 tests + integración continua</span><span>Google Colab · GPU T4 + Drive</span><span>Figuras, informe y slides generados por código</span></div>
+</section>
 <!-- ===================================================== 03 · METODOLOGÍA: MODELO -->
 <section class="slide">
   <div class="eyebrow">03 · Metodología</div>
@@ -253,7 +285,7 @@ td.best{font-weight:750;background:var(--gold)!important}
     </ul>
     <div style="display:grid;gap:.8rem">
       <p class="note ok small"><b>Aplicaciones</b>: adquirir con menos luz en células vivas; procesar series en lote (~20 ms por imagen); aplicarlo solo si el PSNR de entrada es inferior a unos 30 dB.</p>
-      <p class="note small"><b>Investigación futura</b>: menos reducción espacial en el codificador; entrenamiento autosupervisado con ruido real (Lehtinen et al., 2018; Krull et al., 2019); pérdidas L1 + SSIM (Zhao et al., 2017).</p>
+      <p class="note small"><b>Investigación futura</b>: menos reducción espacial en el codificador; entrenamiento autosupervisado con ruido real (Lehtinen et al., 2018; Krull et al., 2019); adaptación de dominio simulado → real (DANN; Ganin et al., 2016); pérdidas L1 + SSIM (Zhao et al., 2017).</p>
       <p class="note warn small"><b>Límites</b>: un campo de prueba, una semilla por modelo; diferencias menores de 0,5 dB no son concluyentes.</p>
     </div>
   </div>
@@ -265,6 +297,7 @@ td.best{font-weight:750;background:var(--gold)!important}
   <h2>Referencias</h2>
   <div class="refs">
     <p>Foi, A., Trimeche, M., Katkovnik, V., &amp; Egiazarian, K. (2008). Practical Poissonian-Gaussian noise modeling and fitting for single-image raw-data. <i>IEEE Transactions on Image Processing, 17</i>(10), 1737–1754. https://doi.org/10.1109/TIP.2008.2001399</p>
+    <p>Ganin, Y., Ustinova, E., Ajakan, H., Germain, P., Larochelle, H., Laviolette, F., Marchand, M., &amp; Lempitsky, V. (2016). Domain-adversarial training of neural networks. <i>Journal of Machine Learning Research, 17</i>(59), 1–35.</p>
     <p>Kapoor, S., &amp; Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. <i>Patterns, 4</i>(9), Artículo 100804. https://doi.org/10.1016/j.patter.2023.100804</p>
     <p>Krull, A., Buchholz, T.-O., &amp; Jug, F. (2019). Noise2Void: Learning denoising from single noisy images. En <i>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition</i> (pp. 2129–2137).</p>
     <p>Laissue, P. P., Alghamdi, R. A., Tomancak, P., Reynaud, E. G., &amp; Shroff, H. (2017). Assessing phototoxicity in live fluorescence imaging. <i>Nature Methods, 14</i>(7), 657–661. https://doi.org/10.1038/nmeth.4344</p>
@@ -276,7 +309,7 @@ td.best{font-weight:750;background:var(--gold)!important}
     <p>Zhang, Y., Zhu, Y., Nichols, E., Wang, Q., Zhang, S., Smith, C., &amp; Howard, S. (2019). A Poisson-Gaussian denoising dataset with real fluorescence microscopy images. En <i>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition</i> (pp. 11710–11718).</p>
     <p>Zhao, H., Gallo, O., Frosio, I., &amp; Kautz, J. (2017). Loss functions for image restoration with neural networks. <i>IEEE Transactions on Computational Imaging, 3</i>(1), 47–57. https://doi.org/10.1109/TCI.2016.2644865</p>
   </div>
-  <p class="src">Lista completa (21 referencias) en el informe escrito.</p>
+  <p class="src">Lista completa (22 referencias) en el informe escrito.</p>
 </section>
 
 </div>
