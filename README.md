@@ -67,6 +67,8 @@ Las cifras son del campo de visión de prueba (12 imágenes de 512 × 512, una p
 │   ├── visualize.py            # figuras
 │   └── pipeline.py             # orquestación de extremo a extremo
 ├── tests/                      # pruebas automatizadas (pytest)
+├── report/                     # informe: build_report.js genera el .docx (y de él, el .pdf)
+├── presentation/               # diapositivas: build_presentation.js genera el HTML autocontenido
 └── outputs/                    # tablas y figuras generadas
 ```
 

@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Fuente de la presentación. Las figuras se enlazan desde ../report/figures/ y
+     presentation/build_presentation.js las incrusta para obtener un único HTML sin conexión. -->
+<title>Restauración de imágenes de microscopía con un DAE convolucional</title>
+<style>
+/* ---- Identidad visual: fondo blanco, tinta negra y amarillo UCB ----
+   El amarillo (#FECC00) no se usa como letra sobre blanco (contraste 1,6:1, ilegible):
+   aparece como resaltador detrás del texto negro o como letra sobre bloques negros.
+   El azul UCB queda como hilo de marca en la franja lateral y en la entrada/salida del diagrama. */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#111111;--muted:#4A4A4A;--line:#E3E3E3;--line-strong:#BDBDBD;
+--gold:#FECC00;--gold-soft:#FFF4C2;--gold-ink:#6B5300;--blue:#005289;
+--ok:#1E8A4F;--bad:#C23A4B;
+--shadow:0 1px 2px rgba(0,0,0,.05),0 14px 30px -12px rgba(0,0,0,.18);
+--body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+--display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+--mono:"Cascadia Code","Cascadia Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:calc(14px + 0.9vw);line-height:1.45}
+.deck{position:relative;height:100vh;overflow:hidden}
+.slide{position:absolute;inset:0;padding:5vh 7vw 7vh 8vw;display:none;flex-direction:column;justify-content:center;gap:1rem;overflow:hidden}
+.slide.active{display:flex}
+.slide>*{position:relative;z-index:1}
+/* franja de marca a la izquierda de cada diapositiva: azul y amarillo */
+.slide:not(.cover)::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.6vw;z-index:2;
+  background:linear-gradient(to right,var(--blue) 0 50%,var(--gold) 50% 100%)}
+h1{font-family:var(--display);font-size:2em;line-height:1.1;margin:0;font-weight:750;letter-spacing:-.025em;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.45em;line-height:1.18;margin:0;font-weight:700;letter-spacing:-.018em;text-wrap:balance;color:var(--ink);max-width:28ch}
+.hl{background:linear-gradient(transparent 52%,var(--gold) 52%,var(--gold) 92%,transparent 92%);padding:0 .1em}
+/* etiqueta de sección: letras amarillas sobre negro */
+.eyebrow{font-size:.56em;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold);background:var(--ink);
+  width:fit-content;padding:.3em .8em;border-radius:2px}
+p,li{max-width:62ch;margin:0}ul,ol{margin:0;padding-left:1.1em;display:grid;gap:.45em}
+li::marker{color:var(--ink);content:"■  ";font-size:.7em}
+p b,li b,td b,.note b{font-weight:700;background:linear-gradient(transparent 60%,#FFE36B 60%);padding:0 .08em}
+.small{font-size:.78em}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5vw;align-items:start}
+.cols.wl{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media (max-width:820px){.cols,.cols.wl{grid-template-columns:1fr}}
+code{font-family:var(--mono);font-size:.9em;background:var(--gold-soft);padding:.05em .35em;border-radius:4px}
+/* tablas: cabecera negra con letras amarillas */
+table{border-collapse:separate;border-spacing:0;font-size:.66em;width:100%;background:var(--surface);border:2px solid var(--ink);border-radius:4px;overflow:hidden}
+th{text-align:left;font-size:.86em;letter-spacing:.03em;color:var(--gold);font-weight:700;background:var(--ink);padding:.55em .9em}
+td{border-bottom:1px solid var(--line);padding:.45em .9em;vertical-align:top}
+td:first-child,th:first-child{white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.muted{color:var(--muted)}
+/* notas: negra con texto claro (la idea fuerte), amarilla sólida, amarilla suave o con borde */
+.note{background:var(--ink);color:#fff;padding:.7em 1.1em;border-radius:4px;max-width:62ch;border-left:8px solid var(--gold)}
+.note b{background:none;color:var(--gold)}
+.note.ok{background:var(--gold);color:var(--ink);border-left-color:var(--ink)}
+.note.ok b{color:var(--ink);background:none;text-decoration:underline 3px;text-underline-offset:3px}
+.note.def{background:var(--gold-soft);color:var(--ink);border-left-color:var(--ink)}
+.note.def b{color:var(--ink);background:linear-gradient(transparent 60%,var(--gold) 60%)}
+.note.warn{background:#fff;color:var(--ink);border:2px dashed var(--ink);border-left:8px solid var(--ink)}
+.note.warn b{color:var(--ink);background:linear-gradient(transparent 60%,#FFE36B 60%)}
+/* tarjetas: borde negro, amarillo o azul; la .c2 se invierte (negra con título amarillo) */
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:1.1vw;font-size:.72em}
+.concept{background:var(--surface);border:2px solid var(--ink);border-top:10px solid var(--c,var(--ink));border-radius:4px;padding:.8em 1em;display:grid;gap:.35em;align-content:start}
+.concept h3{margin:0;font-family:var(--display);font-size:1.2em;font-weight:750;color:var(--ink)}
+.concept .k{font-family:var(--mono);font-size:.8em;color:var(--muted)}
+.concept.c3{--c:var(--gold)}.concept.c4{--c:var(--blue)}
+.concept.c2{background:var(--ink);color:#fff;--c:var(--gold)}
+.concept.c2 h3{color:var(--gold)}
+.concept.c2 b{background:none;color:var(--gold)}
+kbd{font-family:var(--mono);font-size:.8em;border:1px solid var(--line-strong);border-radius:4px;padding:0 .35em}
+
+/* ---- portada: logo a la izquierda, franja azul y amarilla, datos a la derecha ---- */
+.slide.cover{padding:0;justify-content:stretch}
+.cover-grid{display:grid;grid-template-columns:34% 2.2vw 1fr;height:100%;align-items:stretch}
+.cover-left{display:flex;align-items:center;justify-content:center;padding:0 3vw}
+.cover-left img{width:100%;height:auto;max-width:440px}
+.divider{display:grid;grid-template-columns:1fr 1fr}
+.divider span:first-child{background:var(--blue)}.divider span:last-child{background:var(--gold)}
+.cover-right{display:flex;flex-direction:column;justify-content:center;gap:1.1rem;padding:0 6vw 0 4vw;position:relative}
+.cover-right h1{max-width:24ch}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:.35em 1.1em;font-size:.62em;align-items:baseline;margin-top:.4em}
+.meta dt{font-size:.82em;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:var(--ink)}
+.meta dd{margin:0}
+.cover-right::after{content:"";position:absolute;right:-7vw;bottom:-7vw;width:17vw;height:17vw;border-radius:50%;
+  border:1.6vw solid var(--gold);opacity:.9;z-index:0}
+.cover-right::before{content:"";position:absolute;right:3vw;top:6vh;width:9vw;height:9vw;
+  background-image:radial-gradient(var(--ink) 1.5px,transparent 1.6px);background-size:14px 14px;opacity:.35;z-index:0}
+.cover-right>*{position:relative;z-index:1}
+
+.foot{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:1vh 7vw 1vh 8vw;font-size:.55em;color:var(--ink);font-family:var(--mono);background:transparent;z-index:3}
+.foot::before{content:"";position:absolute;left:0;top:0;height:4px;width:var(--prog,0%);background:var(--gold);transition:width .3s ease}
+#counter{background:var(--ink);color:var(--gold);padding:0 .6em;border-radius:2px}
+body:has(.slide.cover.active) .foot{display:none}
+@media print{.deck{height:auto;overflow:visible}.slide{position:relative;display:flex;min-height:100vh;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}.foot{display:none}.diagram{box-shadow:none}}
+
+/* diagrama animado */
+.diagram{width:100%;max-width:1150px;background:var(--surface);border:2px solid var(--ink);border-radius:6px;padding:1em 1.2em .8em;box-shadow:8px 8px 0 var(--gold)}
+.svgwrap svg{width:100%;height:auto;max-height:50vh;display:block}
+.dctl{display:flex;gap:.5em;align-items:center;flex-wrap:wrap;font-size:.56em;margin-top:.5em;padding-top:.6em;border-top:1px solid var(--line)}
+.dctl button{font:inherit;border:2px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:4px;padding:.2em .8em;cursor:pointer;font-weight:600}
+.dctl button:hover{background:var(--gold-soft)}
+.dctl button.on{background:var(--ink);color:var(--gold)}
+.dctl [data-act=play]{background:var(--gold);color:var(--ink)}
+.dctl .sep{width:2px;height:1.2em;background:var(--ink);margin:0 .3em}
+.dctl button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cap{font-family:var(--mono);font-size:.54em;line-height:1.55;min-height:3.2em;margin-top:.4em;white-space:pre-wrap;background:#F6F6F6;border-left:4px solid var(--gold);padding:.45em .8em}
+.cap b{background:var(--gold);color:var(--ink);padding:0 .25em}
+.cap i{font-style:normal;font-weight:700;background:var(--ink);color:var(--gold);padding:0 .25em}
+svg text{font-family:var(--mono)}
+svg text:not([fill]){fill:var(--ink)}
+svg .hd{font-family:var(--body);font-weight:600}
+
+/* figuras y texto auxiliar */
+.fig{margin:0;display:grid;gap:.3em}
+.fig img{width:100%;height:auto;max-height:52vh;object-fit:contain;border:2px solid var(--ink);border-radius:4px;background:#fff}
+.fig.tall img{max-height:60vh}
+.fig figcaption{font-size:.55em;color:var(--muted)}
+.src{font-size:.52em;color:var(--muted);margin:0;max-width:none;border-top:1px solid var(--line);padding-top:.5em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.best{font-weight:750;background:var(--gold)!important}
+.refs{columns:2;column-gap:2.5vw;font-size:.5em;line-height:1.4}
+.refs p{max-width:none;padding-left:1.6em;text-indent:-1.6em;margin:0 0 .55em;break-inside:avoid;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- ===================================================== PORTADA -->
+<section class="slide cover active">
+  <div class="cover-grid">
+    <div class="cover-left"><img src="../report/figures/ucb_logo.png" alt="Logotipo de la Universidad Católica Boliviana «San Pablo»"></div>
+    <div class="divider" aria-hidden="true"><span></span><span></span></div>
+    <div class="cover-right">
+      <div class="eyebrow">Reinforcement Learning · LIA-232</div>
+      <h1>Restauración de imágenes de microscopía de fluorescencia con un <span class="hl">autoencoder convolucional</span> de eliminación de ruido</h1>
+      <dl class="meta">
+        <dt>Estudiante</dt><dd>Steven Cuellar Justiniano</dd>
+        <dt>Docente</dt><dd>Fernando Silva</dd>
+        <dt>Carrera</dt><dd>Ingeniería en Inteligencia Artificial</dd>
+        <dt>Departamento</dt><dd>Ciencias Informáticas y Robótica</dd>
+        <dt>Fecha</dt><dd>Santa Cruz, 8 de diciembre de 2026</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 01 · RESUMEN -->
+<section class="slide">
+  <div class="eyebrow">01 · Resumen</div>
+  <h2>Un DAE entrenado desde cero <span class="hl">supera a los filtros clásicos</span> cuando la señal es baja</h2>
+  <div class="concepts">
+    <div class="concept"><h3>Objetivo</h3><p>Restaurar imágenes de fluorescencia adquiridas con poca luz mediante un <b>autoencoder de eliminación de ruido</b> (DAE), sin modelos preentrenados.</p></div>
+    <div class="concept c3"><h3>Método</h3><p>Conjunto FMD, 12 configuraciones. Un modelo por cada una de <b>seis condiciones</b> de ruido, comparado con filtros gaussiano y de mediana ajustados en validación.</p></div>
+    <div class="concept c2"><h3>Resultados</h3><p>Con ruido fuerte, <b>+1,2 a +1,9 dB</b> de PSNR sobre el mejor filtro; con ruido débil, empate o −0,6 dB. Techo cercano a 34,5 dB.</p></div>
+    <div class="concept c4"><h3>Conclusión</h3><p>Útil como paso de limpieza en imágenes de <b>baja señal</b>; con buena señal, su compresión suaviza detalle real.</p></div>
+  </div>
+  <p class="src">PSNR: relación señal-ruido de pico, en decibelios (dB); más alto es mejor. Inferencia: 19,7 ms por imagen de 512 × 512 en una GPU Tesla T4.</p>
+</section>
+
+<!-- ===================================================== 02 · INTRODUCCIÓN -->
+<section class="slide">
+  <div class="eyebrow">02 · Introducción</div>
+  <h2>Menos luz protege la muestra, pero <span class="hl">llena la imagen de ruido</span></h2>
+  <div class="cols">
+    <ul class="small">
+      <li>Excitar con luz intensa causa <b>fotoblanqueo</b> y <b>fototoxicidad</b>: altera los procesos que se quieren observar (Laissue et al., 2017).</li>
+      <li>Con poca luz aparece ruido de conteo de fotones (<b>Poisson</b>) y de lectura del sensor (<b>gaussiano</b>) (Foi et al., 2008).</li>
+      <li>Los filtros clásicos suavizan por igual el ruido, los bordes y la textura.</li>
+      <li>Las redes neuronales restauran mejor (Weigert et al., 2018; Zhang et al., 2019), pero suelen usar <b>conexiones de salto</b> como la U-Net (Ronneberger et al., 2015).</li>
+    </ul>
+    <div style="display:grid;gap:1rem">
+      <p class="note def small"><b>DAE</b>: red que recibe una imagen corrompida y aprende a reconstruir la limpia. Al pasar todo por un cuello de botella, aprende la estructura de los datos en lugar de copiar la entrada (Vincent et al., 2008).</p>
+      <p class="note small"><b>Pregunta</b>: ¿hasta dónde llega un DAE puro, sin conexiones de salto, frente a filtros bien ajustados, y lo aprendido con ruido simulado sirve con ruido real?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 03 · METODOLOGÍA: MODELO -->
+<section class="slide">
+  <div class="eyebrow">03 · Metodología</div>
+  <h2>El DAE reduce la imagen a <span class="hl">la mitad de valores</span> y la reconstruye sin atajos</h2>
+  <div class="diagram" data-anim="dae">
+    <div class="svgwrap" data-svg></div>
+    <div class="cap" data-cap></div>
+    <div class="dctl"><button data-act="play">Pausa</button><button data-act="step">Paso</button><button data-act="reset">Reiniciar</button><span class="sep"></span><button data-modo="32" class="on">L = 32 (modelo base)</button><button data-modo="64">L = 64 (ablación)</button><span class="muted">simplificado: no se dibujan la normalización por lotes ni las ReLU · parche de 128 × 128</span></div>
+  </div>
+</section>
+
+<!-- ===================================================== 03 · METODOLOGÍA: PROTOCOLO -->
+<section class="slide">
+  <div class="eyebrow">03 · Metodología</div>
+  <h2>Seis condiciones de ruido, <span class="hl">datos sin fugas</span> y filtros en su mejor versión</h2>
+  <figure class="fig"><img src="../report/figures/noise_conditions.png" alt="Un mismo recorte con núcleos celulares y las seis condiciones de ruido: gaussiano 0,05, 0,1 y 0,2 y Poisson 50, 20 y 5, con su PSNR de entrada entre 16,6 y 29,9 dB"><figcaption>Un recorte de prueba con cada condición; sobre cada panel, su PSNR de entrada.</figcaption></figure>
+  <div class="concepts">
+    <div class="concept c3"><h3>Datos</h3><p>FMD: 12 configuraciones × 20 campos de visión. División <b>por campo</b>: 18 de entrenamiento, el 20 de validación y el 19 de prueba, para evitar fugas (Kapoor y Narayanan, 2023).</p></div>
+    <div class="concept c2"><h3>Entrenamiento</h3><p>MSE, Adam (1 × 10⁻³, coseno), <b>4000 pasos</b> de 64 parches de 128 × 128, ruido nuevo en cada paso, precisión mixta, semilla 42.</p></div>
+    <div class="concept"><h3>Comparación</h3><p>Filtros gaussiano y de mediana con el parámetro que <b>maximiza el PSNR en validación</b>. Métricas: PSNR y SSIM (Wang et al., 2004).</p></div>
+  </div>
+</section>
+
+<!-- ===================================================== 04 · RESULTADOS: SINTÉTICO -->
+<section class="slide">
+  <div class="eyebrow">04 · Resultados</div>
+  <h2>Ruido sintético: <span class="hl">PSNR</span> en el campo de prueba</h2>
+  <div class="cols wl">
+    <figure class="fig"><img src="../report/figures/psnr_by_condition.png" alt="Barras de PSNR por condición para la imagen ruidosa, el filtro gaussiano, el filtro de mediana y el DAE"><figcaption>Media y desviación estándar de 12 imágenes de prueba.</figcaption></figure>
+    <table>
+      <tr><th>Condición</th><th class="num">Mejor filtro</th><th class="num">DAE</th><th class="num">Δ (dB)</th></tr>
+      <tr><td>Gaussiano σ = 0,05</td><td class="num">34,80</td><td class="num">34,84</td><td class="num">+0,04</td></tr>
+      <tr><td>Gaussiano σ = 0,10</td><td class="num">32,44</td><td class="num best">33,70</td><td class="num">+1,26</td></tr>
+      <tr><td>Gaussiano σ = 0,20</td><td class="num">30,19</td><td class="num best">32,04</td><td class="num">+1,85</td></tr>
+      <tr><td>Poisson peak = 50</td><td class="num best">35,16</td><td class="num">34,57</td><td class="num">−0,59</td></tr>
+      <tr><td>Poisson peak = 20</td><td class="num">33,48</td><td class="num">33,85</td><td class="num">+0,37</td></tr>
+      <tr><td>Poisson peak = 5</td><td class="num">30,95</td><td class="num best">32,11</td><td class="num">+1,16</td></tr>
+    </table>
+  </div>
+  <p class="src">Mejor filtro: el gaussiano en las seis condiciones. SSIM del DAE: 0,822 a 0,880. Generalización: el modelo entrenado con σ = 0,20 obtuvo entre 31,31 y 32,24 dB en las seis condiciones de prueba.</p>
+</section>
+
+<!-- ===================================================== 04 · RESULTADOS: CUALITATIVO -->
+<section class="slide">
+  <div class="eyebrow">04 · Resultados</div>
+  <h2>Comparación cualitativa con ruido gaussiano <span class="hl">σ = 0,20</span></h2>
+  <figure class="fig tall"><img src="../report/figures/comparison_gaussian_0.2.png" alt="Fila superior: imagen ruidosa de 16,64 dB, filtro gaussiano 31,60 dB, filtro de mediana 30,21 dB, DAE 34,30 dB y referencia limpia. Fila inferior: mapas de error absoluto con la misma escala"><figcaption>Arriba: entrada, tres restauraciones y referencia, con su PSNR. Abajo: error absoluto respecto de la referencia, con la misma escala de color.</figcaption></figure>
+  <p class="src">En las salidas de los filtros queda un granulado en el fondo; en la del DAE, el error se concentra en el interior de los núcleos.</p>
+</section>
+
+<!-- ===================================================== 04 · RESULTADOS: REAL + ABLACIÓN -->
+<section class="slide">
+  <div class="eyebrow">04 · Resultados</div>
+  <h2>Ruido real del microscopio y <span class="hl">ablación</span> del cuello de botella</h2>
+  <div class="cols" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1.7fr)">
+    <table>
+      <tr><th>Captura real</th><th class="num">Ruidosa</th><th class="num">F. gaussiano</th><th class="num">DAE</th></tr>
+      <tr><td>Cruda</td><td class="num">27,00</td><td class="num best">32,96</td><td class="num">32,50</td></tr>
+      <tr><td>Prom. de 2</td><td class="num">29,84</td><td class="num best">34,36</td><td class="num">33,19</td></tr>
+      <tr><td>Prom. de 4</td><td class="num">32,71</td><td class="num best">35,98</td><td class="num">33,78</td></tr>
+      <tr><td>Prom. de 8</td><td class="num">35,65</td><td class="num best">37,52</td><td class="num">34,11</td></tr>
+      <tr><td>Prom. de 16</td><td class="num">39,40</td><td class="num best">40,76</td><td class="num">34,54</td></tr>
+    </table>
+    <figure class="fig"><img src="../report/figures/ablation_latent.png" alt="PSNR por condición del filtro gaussiano y del DAE con L = 32 y L = 64, con ruido sintético y real; la curva de L = 64 queda por debajo de la de L = 32"><figcaption>Ablación: L = 32 (razón 0,5) frente a L = 64 (razón 1,0).</figcaption></figure>
+  </div>
+  <p class="src">PSNR (dB) de 120 imágenes por nivel; «Prom. de n»: promedio de n capturas; para el DAE, el mejor de los seis modelos. Con la captura cruda, SSIM: DAE 0,846; filtro gaussiano 0,825. L = 64 obtuvo entre 0,10 y 0,52 dB menos en las 11 condiciones. Inferencia: 19,7 ms en GPU y 1298 ms en CPU.</p>
+</section>
+
+<!-- ===================================================== 05 · CONCLUSIONES -->
+<section class="slide">
+  <div class="eyebrow">05 · Conclusiones</div>
+  <h2>Útil con <span class="hl">baja señal</span>; con buena señal, su techo de unos 34,5 dB suaviza detalle</h2>
+  <div class="cols">
+    <ul class="small">
+      <li>El DAE aporta <b>más cuanto peor es la señal</b>: con ruido fuerte supera a filtros ajustados y deja fondos limpios.</li>
+      <li>Su calidad tiene un <b>techo</b>: pierde la textura fina de los núcleos. Duplicar los canales del cuello de botella no lo eleva.</li>
+      <li>Entrenar con ruido fuerte <b>generaliza mejor</b> entre condiciones.</li>
+      <li>Con ruido real no supera en PSNR al filtro gaussiano: hay una <b>distancia</b> entre ruido simulado y real.</li>
+    </ul>
+    <div style="display:grid;gap:.8rem">
+      <p class="note ok small"><b>Aplicaciones</b>: adquirir con menos luz en células vivas; procesar series en lote (~20 ms por imagen); aplicarlo solo si el PSNR de entrada es inferior a unos 30 dB.</p>
+      <p class="note small"><b>Investigación futura</b>: menos reducción espacial en el codificador; entrenamiento autosupervisado con ruido real (Lehtinen et al., 2018; Krull et al., 2019); pérdidas L1 + SSIM (Zhao et al., 2017).</p>
+      <p class="note warn small"><b>Límites</b>: un campo de prueba, una semilla por modelo; diferencias menores de 0,5 dB no son concluyentes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== REFERENCIAS -->
+<section class="slide">
+  <div class="eyebrow">06 · Referencias</div>
+  <h2>Referencias</h2>
+  <div class="refs">
+    <p>Foi, A., Trimeche, M., Katkovnik, V., &amp; Egiazarian, K. (2008). Practical Poissonian-Gaussian noise modeling and fitting for single-image raw-data. <i>IEEE Transactions on Image Processing, 17</i>(10), 1737–1754. https://doi.org/10.1109/TIP.2008.2001399</p>
+    <p>Kapoor, S., &amp; Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. <i>Patterns, 4</i>(9), Artículo 100804. https://doi.org/10.1016/j.patter.2023.100804</p>
+    <p>Krull, A., Buchholz, T.-O., &amp; Jug, F. (2019). Noise2Void: Learning denoising from single noisy images. En <i>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition</i> (pp. 2129–2137).</p>
+    <p>Laissue, P. P., Alghamdi, R. A., Tomancak, P., Reynaud, E. G., &amp; Shroff, H. (2017). Assessing phototoxicity in live fluorescence imaging. <i>Nature Methods, 14</i>(7), 657–661. https://doi.org/10.1038/nmeth.4344</p>
+    <p>Lehtinen, J., Munkberg, J., Hasselgren, J., Laine, S., Karras, T., Aittala, M., &amp; Aila, T. (2018). Noise2Noise: Learning image restoration without clean data. En <i>Proceedings of the 35th International Conference on Machine Learning</i> (Vol. 80, pp. 2965–2974). PMLR.</p>
+    <p>Ronneberger, O., Fischer, P., &amp; Brox, T. (2015). U-Net: Convolutional networks for biomedical image segmentation. En <i>MICCAI 2015</i> (pp. 234–241). Springer. https://doi.org/10.1007/978-3-319-24574-4_28</p>
+    <p>Vincent, P., Larochelle, H., Bengio, Y., &amp; Manzagol, P.-A. (2008). Extracting and composing robust features with denoising autoencoders. En <i>Proceedings of the 25th International Conference on Machine Learning</i> (pp. 1096–1103). ACM. https://doi.org/10.1145/1390156.1390294</p>
+    <p>Wang, Z., Bovik, A. C., Sheikh, H. R., &amp; Simoncelli, E. P. (2004). Image quality assessment: From error visibility to structural similarity. <i>IEEE Transactions on Image Processing, 13</i>(4), 600–612. https://doi.org/10.1109/TIP.2003.819861</p>
+    <p>Weigert, M., Schmidt, U., Boothe, T., Müller, A., Dibrov, A., Jain, A., . . . Myers, E. W. (2018). Content-aware image restoration: Pushing the limits of fluorescence microscopy. <i>Nature Methods, 15</i>(12), 1090–1097. https://doi.org/10.1038/s41592-018-0216-7</p>
+    <p>Zhang, Y., Zhu, Y., Nichols, E., Wang, Q., Zhang, S., Smith, C., &amp; Howard, S. (2019). A Poisson-Gaussian denoising dataset with real fluorescence microscopy images. En <i>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition</i> (pp. 11710–11718).</p>
+    <p>Zhao, H., Gallo, O., Frosio, I., &amp; Kautz, J. (2017). Loss functions for image restoration with neural networks. <i>IEEE Transactions on Computational Imaging, 3</i>(1), 47–57. https://doi.org/10.1109/TCI.2016.2644865</p>
+  </div>
+  <p class="src">Lista completa (21 referencias) en el informe escrito.</p>
+</section>
+
+</div>
+<div class="foot"><span>DAE para microscopía de fluorescencia · LIA-232</span><span id="counter"></span></div>
+
+<script>
+(function () {
+// ============================================================ MOTOR (no modificar)
+const LANG = document.documentElement.lang || 'es';
+const STR = { es: { pause: 'Pausa', play: 'Reproducir' }, en: { pause: 'Pause', play: 'Play' } }[LANG.slice(0, 2)] || { pause: 'Pausa', play: 'Reproducir' };
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const add = (parent, tag, attrs, text) => parent.appendChild(el(tag, attrs, text));
+const svgIn = (root, vb, label) => { const host = root.querySelector('[data-svg]'); host.innerHTML = ''; const s = el('svg', { viewBox: vb, role: 'img', 'aria-label': label }); host.appendChild(s); return s; };
+const val = (x) => typeof x === 'function' ? x() : x;
+// colores del SVG: los mismos valores que las variables CSS de :root
+const C = { ink: '#111111', muted: '#4A4A4A', gray: '#9A9A9A', gold: '#FECC00', goldInk: '#6B5300', blue: '#005289' };
+const mid = { 'text-anchor': 'middle' };
+function arrowHead(svg, id, color) {
+  const d = svg.querySelector('defs') || svg.insertBefore(el('defs'), svg.firstChild);
+  const m = el('marker', { id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse' });
+  m.appendChild(el('path', { d: 'M0,0 L10,5 L0,10 z', fill: color })); d.appendChild(m);
+  return `url(#${id})`;
+}
+// Pausa/Paso/Reiniciar. steps y ms pueden ser números o funciones. render(k) debe dibujar el estado k desde cero.
+function stepper(root, steps, render, ms) {
+  let k = 0, timer = null;
+  const play = root.querySelector('[data-act=play]');
+  const draw = () => render(k);
+  const tick = () => { k = (k + 1) % val(steps); draw(); };
+  const start = () => { if (timer || reduce) return; timer = setInterval(tick, val(ms)); if (play) play.textContent = STR.pause; };
+  const stop = () => { clearInterval(timer); timer = null; if (play) play.textContent = STR.play; };
+  if (play) play.addEventListener('click', () => timer ? stop() : start());
+  root.querySelector('[data-act=step]')?.addEventListener('click', () => { stop(); tick(); });
+  root.querySelector('[data-act=reset]')?.addEventListener('click', () => { stop(); k = 0; draw(); });
+  return { enter() { draw(); start(); }, leave: stop, restart() { stop(); k = 0; draw(); start(); }, goto(n) { stop(); k = n; draw(); }, get k() { return k; } };
+}
+// botones de modo <button data-xxx="valor">: marca el activo y llama a onPick(valor)
+function modes(root, attr, onPick) {
+  const bs = [...root.querySelectorAll(`[data-${attr}]`)];
+  bs.forEach(b => b.addEventListener('click', () => { bs.forEach(x => x.classList.toggle('on', x === b)); onPick(b.dataset[attr]); }));
+}
+const ANIM = {};
+
+// ============================================================ ANIMACIONES DE ESTA PRESENTACIÓN
+
+// ---------------------------------------------------------------- recorrido de un parche por el DAE
+// Formas medidas con el modelo real (scripts/plot_architecture.py): 1964833 parámetros con L = 32.
+// Colores: entrada/salida en azul UCB, codificador y decodificador en negro, código latente en amarillo.
+ANIM.dae = (root) => {
+  const cap = root.querySelector('[data-cap]');
+  const IN = 128 * 128;   // valores de la entrada
+  const num = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');   // separador de miles: espacio fino
+  let L = 32;
+  const stages = () => [
+    { c: 1, s: 128, k: 'io' },
+    { c: 32, s: 128, k: 'enc' }, { c: 64, s: 64, k: 'enc' }, { c: 128, s: 32, k: 'enc' }, { c: 256, s: 16, k: 'enc' },
+    { c: L, s: 16, k: 'lat' },
+    { c: 128, s: 32, k: 'dec' }, { c: 64, s: 64, k: 'dec' }, { c: 32, s: 128, k: 'dec' },
+    { c: 1, s: 128, k: 'io' },
+  ];
+  const caps = () => [
+    'La <b>entrada</b> es un parche ruidoso x̃ de 128 × 128 píxeles: ' + num(IN) + ' valores.',
+    'Dos convoluciones 3 × 3 extraen <b>32 mapas</b> de rasgos a resolución completa (bordes, manchas).',
+    'Una convolución de <b>paso 2</b> reduce la resolución a la mitad y duplica los canales: 64 × 64 × 64.',
+    'Segunda reducción: 128 canales de 32 × 32. Cada valor ya resume una zona más amplia de la imagen.',
+    'Tercera reducción: 256 canales de 16 × 16. La resolución es <b>8 veces menor</b> por lado que la entrada.',
+    'Una convolución 1 × 1 comprime a <i>' + L + ' canales</i>: ' + num(L * 256) + ' valores, razón de compresión <b>' + (L * 256 / IN).toFixed(2).replace('.', ',') + '</b>. ' +
+      (L === 32 ? 'La red no puede copiar la entrada: debe quedarse con lo esencial.' : 'Ablación: el código tiene tantos valores como la entrada.'),
+    'El decodificador amplía ×2 con <b>interpolación bilineal</b> y convoluciones (evita artefactos de tablero de ajedrez).',
+    'Segunda ampliación: 64 canales de 64 × 64. No hay conexiones de salto: todo sale del código z.',
+    'Tercera ampliación: vuelve a 128 × 128 con 32 canales.',
+    'Una convolución 1 × 1 produce la <b>salida x̂</b>. El entrenamiento minimiza el MSE entre x̂ y la imagen limpia x.',
+  ];
+  let svg, boxes;
+  function build() {
+    svg = svgIn(root, '0 0 1000 340', 'Diagrama del DAE: diez bloques de la entrada a la salida; la altura de cada bloque es proporcional a la resolución y el ancho crece con los canales; el bloque amarillo central es el cuello de botella');
+    const head = arrowHead(svg, 'dae-a', C.gray);
+    const st = stages();
+    const w = st.map(s => 14 + 30 * Math.sqrt(s.c / 256));
+    const gap = (940 - w.reduce((a, b) => a + b, 0)) / (st.length - 1);
+    let x = 30;
+    boxes = st.map((s, i) => {
+      const h = 28 + 172 * s.s / 128, y = 160 - h / 2;
+      const fill = s.k === 'lat' ? C.gold : s.k === 'io' ? C.blue : C.ink;
+      const r = add(svg, 'rect', { x, y, width: w[i], height: h, rx: 2, fill, stroke: s.k === 'lat' ? C.ink : C.gold, 'stroke-width': 0 });
+      const t1 = add(svg, 'text', { ...mid, x: x + w[i] / 2, y: y - 22, 'font-size': 14 }, String(s.c));
+      const t2 = add(svg, 'text', { ...mid, x: x + w[i] / 2, y: y - 7, 'font-size': 12, fill: C.muted }, s.s + '²');
+      if (i < st.length - 1) add(svg, 'line', { x1: x + w[i] + 4, y1: 160, x2: x + w[i] + gap - 4, y2: 160, stroke: C.gray, 'stroke-width': 1.5, 'marker-end': head });
+      const b = { r, t1, t2, x0: x, x1: x + w[i] };
+      x += w[i] + gap;
+      return b;
+    });
+    const bracket = (a, b, text) => {
+      const x0 = boxes[a].x0, x1 = boxes[b].x1;
+      add(svg, 'path', { d: `M${x0},268 v6 H${x1} v-6`, fill: 'none', stroke: C.ink, 'stroke-width': 2 });
+      add(svg, 'text', { ...mid, class: 'hd', x: (x0 + x1) / 2, y: 294, 'font-size': 15, fill: C.ink }, text);
+    };
+    bracket(1, 4, 'Codificador');
+    bracket(5, 5, 'Cuello');
+    bracket(6, 8, 'Decodificador');
+    add(svg, 'text', { ...mid, class: 'hd', x: boxes[0].x0 + 7, y: 294, 'font-size': 15, fill: C.blue }, 'x̃');
+    add(svg, 'text', { ...mid, class: 'hd', x: boxes[9].x0 + 7, y: 294, 'font-size': 15, fill: C.blue }, 'x̂');
+    svg.counter = add(svg, 'text', { x: 30, y: 328, 'font-size': 14 }, '');
+  }
+  const st = stepper(root, 10, (k) => {
+    if (!svg) build();
+    const s = stages()[k];
+    boxes.forEach((b, i) => {
+      b.r.setAttribute('opacity', i <= k ? 1 : 0.16);
+      b.r.setAttribute('stroke-width', i === k ? 4 : 0);
+      b.t1.setAttribute('font-weight', i === k ? 700 : 400);
+    });
+    svg.counter.textContent = `etapa ${k + 1} de 10 · ${s.c} × ${s.s} × ${s.s} = ${num(s.c * s.s * s.s)} valores` + (s.k === 'lat' ? ` · razón ${(s.c * s.s * s.s / IN).toFixed(2).replace('.', ',')}` : '');
+    cap.innerHTML = caps()[k];
+  }, 2200);
+  modes(root, 'modo', (m) => { L = +m; svg = null; st.goto(5); });
+  return st;
+};
+
+// ============================================================ NAVEGACIÓN (no modificar)
+const slides = [...document.querySelectorAll('.slide')];
+const counter = document.getElementById('counter');
+document.querySelectorAll('[data-ref]').forEach(e => { const t = document.getElementById(e.dataset.ref); e.textContent = t ? slides.indexOf(t) + 1 : '?'; });
+const inst = new Map();
+slides.forEach(s => s.querySelectorAll('[data-anim]').forEach(d => { if (ANIM[d.dataset.anim]) inst.set(s, ANIM[d.dataset.anim](d)); }));
+let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1)), current = null;
+function show(n) {
+  if (current) current.leave();
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, k) => s.classList.toggle('active', k === i));
+  counter.textContent = (i + 1) + ' / ' + slides.length;
+  document.documentElement.style.setProperty('--prog', ((i + 1) / slides.length * 100) + '%');
+  history.replaceState(null, '', '#' + (i + 1));
+  current = inst.get(slides[i]) || null;
+  if (current) current.enter();
+}
+document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input, select, textarea')) return;
+  if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { if (e.target.closest && e.target.closest('button')) return; e.preventDefault(); show(i + 1); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+  else if (e.key === 'Home') show(0);
+  else if (e.key === 'End') show(slides.length - 1);
+  else if (e.key === 'p') { if (current) current.leave(); slides.forEach(s => s.classList.add('active')); inst.forEach(a => { a.enter(); a.leave(); }); window.print(); }
+});
+document.addEventListener('click', e => {
+  if (e.target.closest('a, pre, code, button, input, label, select, canvas, svg, .diagram, .cfg, table')) return;
+  show(e.clientX > innerWidth / 2 ? i + 1 : i - 1);
+});
+show(i);
+})();
+</script>
+</body>
+</html>
