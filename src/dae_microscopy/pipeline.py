@@ -223,6 +223,35 @@ def best_dae_table(scores: pd.DataFrame) -> pd.DataFrame:
     return pd.concat(rows, ignore_index=True)
 
 
+ABLATION_COLUMNS = ["domain", "condition", "variant", "psnr_mean", "psnr_std",
+                    "ssim_mean", "ssim_std"]
+
+
+def ablation_table(results_dirs: dict[str, str | Path]) -> pd.DataFrame:
+    """Compara variantes del DAE (p. ej. tamaños de cuello de botella) en ruido sintético y real.
+
+    Reúne las tablas que ya escribió run_evaluation para cada variante, así que
+    no repite ninguna inferencia. El filtro gaussiano se toma de la primera
+    variante como referencia: con las mismas semillas, su resultado no depende
+    del modelo.
+
+    Args:
+        results_dirs: nombre de la variante -> carpeta de resultados de esa variante.
+    """
+    sources = (("sintético", "table_main_synthetic.csv"), ("real", "table_real_noise.csv"))
+    frames = []
+    for i, (variant, folder) in enumerate(results_dirs.items()):
+        for domain, filename in sources:
+            table = pd.read_csv(Path(folder) / filename)
+            methods = ["DAE", GAUSSIAN_LABEL] if i == 0 else ["DAE"]
+            table = table[table["method"].isin(methods)].copy()
+            table["variant"] = np.where(table["method"] == "DAE", f"DAE {variant}",
+                                        table["method"])
+            table["domain"] = domain
+            frames.append(table[ABLATION_COLUMNS])
+    return pd.concat(frames, ignore_index=True)
+
+
 def run_evaluation(
     config: ExperimentConfig,
     splits: Splits,

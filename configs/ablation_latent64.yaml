@@ -1,0 +1,58 @@
+# Ablación del tamaño del cuello de botella (docs/decisions.md, D8).
+# Idéntica a default.yaml salvo latent_channels y output_dir: un único factor cambia.
+# Todos los hiperparámetros viven aquí: el código no contiene valores mágicos.
+# La justificación de cada valor está en docs/decisions.md.
+
+seed: 42
+output_dir: outputs/ablation_latent64
+
+data:
+  root: data/fmd
+  # Las 12 configuraciones microscopio/muestra de FMD.
+  image_types:
+    - Confocal_BPAE_B
+    - Confocal_BPAE_G
+    - Confocal_BPAE_R
+    - Confocal_FISH
+    - Confocal_MICE
+    - TwoPhoton_BPAE_B
+    - TwoPhoton_BPAE_G
+    - TwoPhoton_BPAE_R
+    - TwoPhoton_MICE
+    - WideField_BPAE_B
+    - WideField_BPAE_G
+    - WideField_BPAE_R
+  num_fovs: 20
+  test_fov: 19        # campo de visión de prueba oficial de FMD (comparabilidad)
+  val_fov: 20         # campo de visión reservado para validación
+  patch_size: 128
+
+model:
+  base_channels: 32   # canales del primer bloque; se duplican al bajar de escala
+  depth: 3            # número de reducciones de resolución (factor 2^depth)
+  latent_channels: 64 # ABLACIÓN: 32 -> 64 (razón de compresión 0,5 -> 1,0)
+
+train:
+  batch_size: 64
+  steps: 4000
+  learning_rate: 1.0e-3
+  eval_every: 250
+  checkpoint_every: 1000
+  val_patches: 256     # parches fijos de validación (ruido con semilla fija)
+  amp: true            # precisión mixta en GPU
+
+eval:
+  real_averaging: [1, 2, 4, 8, 16]  # ruido real de FMD: capturas promediadas (1 = cruda)
+  real_captures: 10                  # capturas reales por tipo y nivel en la evaluación
+  latency_repeats: 20
+
+# Condiciones de ruido: se entrena un modelo por condición.
+# Gaussiano: desviación estándar (imágenes en [0, 1]).
+# Poisson: fotones en el valor máximo (peak); menos fotones = más ruido.
+noise_conditions:
+  - {kind: gaussian, level: 0.05}
+  - {kind: gaussian, level: 0.10}
+  - {kind: gaussian, level: 0.20}
+  - {kind: poisson, level: 50}
+  - {kind: poisson, level: 20}
+  - {kind: poisson, level: 5}

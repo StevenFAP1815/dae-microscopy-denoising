@@ -47,6 +47,7 @@ paquete `src/dae_microscopy/` del repositorio:
 5. **Entrenamiento**: un DAE por condición de ruido.
 6. **Evaluación**: métricas, baselines, generalización, ruido real y latencia.
 7. **Interpretación** de los resultados.
+8. **Ablación**: efecto del tamaño del cuello de botella.
 
 **Antes de ejecutar:** *Entorno de ejecución → Cambiar tipo de entorno de ejecución → GPU*.
 Si la sesión se desconecta, vuelva a ejecutar todo: los modelos ya entrenados se recuperan de
@@ -281,6 +282,59 @@ md("""
 ## 7. Interpretación de los resultados
 
 *Esta sección se completa con el análisis de los resultados obtenidos.*
+""")
+
+# --------------------------------------------------------------------------- #
+md("""
+## 8. Ablación: tamaño del cuello de botella
+
+**Hipótesis.** El PSNR del DAE se estanca en unos 34,5 dB porque el cuello de botella (razón de
+compresión 0,5) descarta el detalle fino. Para comprobarlo, se repite el experimento completo
+cambiando **un único factor**: `latent_channels` pasa de 32 a 64 (razón 1,0). Ver
+`docs/decisions.md`, D8.
+
+**Para ejecutar solo la ablación:** ejecutar las secciones 0 y 1 y después esta sección. Los
+resultados base ya están en Drive y no se recalculan. Los de la ablación se guardan en otra
+carpeta, así que no los pisan.
+""")
+code("""
+ablation_config = load_config("configs/ablation_latent64.yaml")
+ablation_config.data.root = config.data.root
+ABLATION_DIR = Path(DRIVE_DIR) / "ablation_latent64"
+set_seed(ablation_config.seed)
+print(f"Razón de compresión: {build_model(ablation_config).compression_ratio():.2f}")
+
+ablation_models = pl.run_training(ablation_config, splits, device, ABLATION_DIR / "runs")
+pl.run_evaluation(ablation_config, splits, ablation_models, device, ABLATION_DIR / "results")
+pl.make_figures(ablation_config, splits, ablation_models, device, ABLATION_DIR / "runs",
+                ABLATION_DIR / "results", ABLATION_DIR / "figures")
+""")
+code("""
+# Comparación con el modelo base, a partir de las tablas ya guardadas de ambos experimentos.
+ablation = pl.ablation_table({"L=32 (razón 0,5)": RESULTS_DIR,
+                              "L=64 (razón 1,0)": ABLATION_DIR / "results"})
+ablation.to_csv(ABLATION_DIR / "results" / "table_ablation_latent.csv", index=False)
+display(ablation.pivot_table(index=["domain", "condition"], columns="variant",
+                             values="psnr_mean", sort=False).round(2))
+vz.plot_ablation(ablation, ABLATION_DIR / "figures" / "10_ablation_latent.png");
+""")
+code("""
+# Exportar los resultados de la ablación (sin los pesos) para versionarlos en el repositorio.
+import shutil
+
+from google.colab import files
+
+export_dir = Path("/content/export_ablation/outputs/ablation_latent64")
+shutil.rmtree(export_dir.parents[1], ignore_errors=True)
+shutil.copytree(ABLATION_DIR / "results", export_dir / "results")
+shutil.copytree(ABLATION_DIR / "figures", export_dir / "figures")
+for c in ablation_config.noise_conditions:
+    run_out = export_dir / "runs" / c.name
+    run_out.mkdir(parents=True)
+    for name in ("history.csv", "summary.json"):
+        shutil.copy(ABLATION_DIR / "runs" / c.name / name, run_out / name)
+archive = shutil.make_archive("/content/outputs_ablation", "zip", export_dir.parents[1])
+files.download(archive)
 """)
 
 
