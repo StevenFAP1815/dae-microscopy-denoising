@@ -127,6 +127,14 @@ En el caso de Poisson, la imagen ruidosa se obtiene como `Poisson(imagen × peak
 
 **Cómo se interpreta.** Si el techo sube, se confirma que la compresión limita la fidelidad. Si no sube, se descarta la hipótesis y la causa hay que buscarla en otra parte, por ejemplo en la duración del entrenamiento o en la pérdida MSE.
 
+**Resultado (subetapa 5.5).** La hipótesis **no se confirma**. Con razón de compresión 1,0, el DAE queda entre 0,1 y 0,5 dB *por debajo* del modelo de razón 0,5 en las 11 condiciones (6 sintéticas y 5 reales), y su techo con ruido real baja de 34,5 a 34,0 dB. Las diferencias son pequeñas frente a la variabilidad entre imágenes (desviación de unos 2 dB) y proceden de una sola semilla, así que no se interpretan como una mejora del modelo estrecho, sino como **ausencia de efecto**. El número de canales del cuello de botella no es lo que limita la fidelidad.
+
+**Explicaciones alternativas, compatibles con los datos y no probadas aquí:**
+
+1. **La reducción espacial.** Con `depth` 3, el código latente tiene 1/8 de la resolución por lado. Reconstruir el detalle fino exige que el decodificador lo "invente" con interpolación bilineal y convoluciones, sin importar cuántos canales tenga el código.
+2. **La pérdida MSE**, que favorece salidas suavizadas (D6).
+3. **Un entrenamiento corto.** El PSNR de validación seguía subiendo entre los pasos 3000 y 4000 (de 0,1 a 0,7 dB), aunque la tasa de aprendizaje con decaimiento coseno ya estaba llegando a cero.
+
 ---
 
 ## Referencias del registro
