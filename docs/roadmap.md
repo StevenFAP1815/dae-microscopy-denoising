@@ -25,10 +25,10 @@ Convención de commits: `tipo(ámbito): descripción`, por ejemplo `feat(data): 
 
 | # | Subetapa | Criterio de aceptación | Estado |
 |---|---|---|---|
-| 1.1 | Descarga y verificación del dataset | Script idempotente; 12 tipos × 20 campos con referencia y 50 capturas | ⬜ |
+| 1.1 | Descarga y verificación del dataset | Script idempotente; 12 tipos × 20 campos con referencia y 50 capturas | 🟡 |
 | 1.2 | Exploración de datos | Figuras de muestras por tipo e histogramas de intensidad | ⬜ |
-| 1.3 | División por campo de visión: 18 de entrenamiento, el 20 de validación y el 19 de prueba (oficial) | Test: ningún campo de visión aparece en dos conjuntos | ⬜ |
-| 1.4 | Muestreo de parches en GPU con aumento de datos | Tests de forma, rango, reproducibilidad y recortes reales | ⬜ |
+| 1.3 | División por campo de visión: 18 de entrenamiento, el 20 de validación y el 19 de prueba (oficial) | Test: ningún campo de visión aparece en dos conjuntos | ✅ |
+| 1.4 | Muestreo de parches en GPU con aumento de datos | Tests de forma, rango, reproducibilidad y recortes reales | ✅ |
 
 ## Etapa 2. Modelo de ruido
 
