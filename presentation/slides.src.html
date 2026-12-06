@@ -21,7 +21,7 @@
 *{box-sizing:border-box}html{color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:calc(14px + 0.9vw);line-height:1.45}
 .deck{position:relative;height:100vh;overflow:hidden}
-.slide{position:absolute;inset:0;padding:5vh 7vw 7vh 8vw;display:none;flex-direction:column;justify-content:center;gap:1rem;overflow:hidden}
+.slide{position:absolute;inset:0;padding:4vh 7vw 9vh 8vw;display:none;flex-direction:column;justify-content:center;gap:1rem;overflow:hidden}
 .slide.active{display:flex}
 .slide>*{position:relative;z-index:1}
 /* franja de marca a la izquierda de cada diapositiva: azul y amarillo */
@@ -86,7 +86,7 @@ kbd{font-family:var(--mono);font-size:.8em;border:1px solid var(--line-strong);b
   background-image:radial-gradient(var(--ink) 1.5px,transparent 1.6px);background-size:14px 14px;opacity:.35;z-index:0}
 .cover-right>*{position:relative;z-index:1}
 
-.foot{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:1vh 7vw 1vh 8vw;font-size:.55em;color:var(--ink);font-family:var(--mono);background:transparent;z-index:3}
+.foot{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:1vh 7vw 1vh 8vw;font-size:.55em;color:var(--ink);font-family:var(--mono);background:#fff;z-index:3}
 .foot::before{content:"";position:absolute;left:0;top:0;height:4px;width:var(--prog,0%);background:var(--gold);transition:width .3s ease}
 #counter{background:var(--ink);color:var(--gold);padding:0 .6em;border-radius:2px}
 body:has(.slide.cover.active) .foot{display:none}
@@ -94,7 +94,7 @@ body:has(.slide.cover.active) .foot{display:none}
 
 /* diagrama animado */
 .diagram{width:100%;max-width:1150px;background:var(--surface);border:2px solid var(--ink);border-radius:6px;padding:1em 1.2em .8em;box-shadow:8px 8px 0 var(--gold)}
-.svgwrap svg{width:100%;height:auto;max-height:50vh;display:block}
+.svgwrap svg{width:100%;height:auto;max-height:40vh;display:block}
 .dctl{display:flex;gap:.5em;align-items:center;flex-wrap:wrap;font-size:.56em;margin-top:.5em;padding-top:.6em;border-top:1px solid var(--line)}
 .dctl button{font:inherit;border:2px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:4px;padding:.2em .8em;cursor:pointer;font-weight:600}
 .dctl button:hover{background:var(--gold-soft)}
@@ -209,11 +209,11 @@ td.best{font-weight:750;background:var(--gold)!important}
 <!-- ===================================================== 03 · METODOLOGÍA: MODELO -->
 <section class="slide">
   <div class="eyebrow">03 · Metodología</div>
-  <h2>El DAE reduce la imagen a <span class="hl">la mitad de valores</span> y la reconstruye sin atajos</h2>
+  <h2 style="max-width:none">El DAE comprime a <span class="hl">la mitad</span> y reconstruye sin atajos</h2>
   <div class="diagram" data-anim="dae">
     <div class="svgwrap" data-svg></div>
     <div class="cap" data-cap></div>
-    <div class="dctl"><button data-act="play">Pausa</button><button data-act="step">Paso</button><button data-act="reset">Reiniciar</button><span class="sep"></span><button data-modo="32" class="on">L = 32 (modelo base)</button><button data-modo="64">L = 64 (ablación)</button><span class="muted">simplificado: no se dibujan la normalización por lotes ni las ReLU · parche de 128 × 128</span></div>
+    <div class="dctl"><button data-act="play">Pausa</button><button data-act="step">Paso</button><button data-act="reset">Reiniciar</button><span class="sep"></span><button data-modo="32" class="on">L = 32 (modelo base)</button><button data-modo="64">L = 64 (ablación)</button><span class="muted">simplificado: sin normalización por lotes ni ReLU</span></div>
   </div>
 </section>
 
