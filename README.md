@@ -80,6 +80,41 @@ Las cifras son del campo de visión de prueba (12 imágenes de 512 × 512, una p
 2. Seleccionar *Entorno de ejecución → Cambiar tipo de entorno de ejecución → GPU*.
 3. Ejecutar todas las celdas. Los modelos y resultados se guardan en `MyDrive/dae-microscopy/`. Si la sesión se desconecta, al volver a ejecutar se retoma sin reentrenar.
 
+#### Si la descarga de FMD falla
+
+Los archivos de FMD están en el Google Drive de sus autores. Drive limita las descargas anónimas de archivos muy solicitados y, cuando se supera esa cuota, `gdown` falla con un mensaje de acceso denegado («too many users have viewed or downloaded this file»). No es un error del código ni de la cuenta, y suele resolverse solo en unas horas. Si hay que avanzar antes:
+
+1. Abrir en el navegador el enlace de cada `.tar` que falte (`https://drive.google.com/file/d/<ID>`; los identificadores están en `FMD_GDRIVE_IDS`, en [`src/dae_microscopy/data.py`](src/dae_microscopy/data.py)) y guardarlo en `MyDrive/FMD_tars/`, con **Hacer una copia** o, si esa opción no aparece, descargándolo y subiéndolo a Drive. Una copia en la propia cuenta no está sujeta a la cuota del archivo original.
+2. En el notebook, en lugar de la celda de descarga, extraer las copias al disco local:
+
+   ```python
+   from pathlib import Path
+   from dae_microscopy.data import _safe_extract
+
+   for tar_path in sorted(Path("/content/drive/MyDrive/FMD_tars").glob("*.tar")):
+       if not (Path(config.data.root) / tar_path.stem).is_dir():
+           _safe_extract(tar_path, Path(config.data.root))
+   ```
+
+3. Ejecutar la celda de verificación (`verify_dataset`), que confirma que no falta ninguna imagen.
+
+### Verificación de la reproducibilidad
+
+El notebook se volvió a ejecutar de principio a fin en una cuenta de Colab nueva (GPU Tesla T4, mismas versiones de librerías), sin reutilizar modelos ni datos. La comparación completa entre ambas corridas está en [`outputs/results/reproducibility_check.csv`](outputs/results/reproducibility_check.csv), generada con [`scripts/compare_runs.py`](scripts/compare_runs.py). Las cifras de este README, del informe y de la presentación son las de la corrida original.
+
+| Qué se compara | Diferencia máxima entre corridas |
+|---|---|
+| Entrada ruidosa, filtros clásicos y calibración del ruido | 0 (resultados idénticos) |
+| Cada DAE en su propia condición de entrenamiento (tabla principal) | 0,07 dB de PSNR; 0,002 de SSIM |
+| Mejor DAE en cada nivel de ruido real | 0,23 dB de PSNR; 0,002 de SSIM |
+| Cada DAE en otra condición: otro ruido simulado o ruido real (matrices) | 0,74 dB de PSNR; 0,03 de SSIM |
+
+Las partes deterministas (generación del ruido con semilla fija, división de los datos y filtros) coinciden exactamente. El DAE varía porque el entrenamiento en GPU con precisión mixta no es determinista: el orden de algunas sumas en paralelo cambia entre ejecuciones, y el modelo final es ligeramente distinto.
+
+La variación es mínima en la condición para la que se entrenó cada modelo y mayor fuera de ella. Las diferencias más grandes, de 0,4 a 0,7 dB, aparecen en dos casos: el modelo de Poisson peak = 5 evaluado con ruido distinto del suyo, y los modelos entrenados con ruido débil evaluados con gaussiano σ = 0,20. Es decir, el desempeño dentro de la distribución de entrenamiento es estable, pero el comportamiento fuera de ella depende en parte del azar del entrenamiento. Por eso, en las matrices de generalización conviene interpretar las tendencias, no diferencias de pocas décimas.
+
+Las conclusiones no cambian. El filtro gaussiano sigue superando en PSNR a los seis DAE con ruido real, y los modelos entrenados con ruido simulado débil siguen siendo los mejores con ruido real. Con la captura cruda, el modelo con mejor PSNR pasa del entrenado con gaussiano σ = 0,10 al de σ = 0,05, que en ambas corridas quedan a menos de 0,3 dB entre sí. La latencia en CPU sí cambia entre sesiones (1,3 s frente a 0,95 s), porque depende del procesador que asigne Colab.
+
 ### En local
 
 ```bash
