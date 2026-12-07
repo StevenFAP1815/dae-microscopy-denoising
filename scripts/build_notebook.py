@@ -312,11 +312,13 @@ gaussiano σ = 0,20 da entre 31,3 y 32,2 dB en las seis condiciones. Los de ruid
 unos 28 dB ante ruido fuerte, porque nunca aprendieron a eliminar tanto ruido.
 
 **5. Validación con ruido real.** Ningún modelo vio capturas reales durante el entrenamiento. Aun
-así, con la captura cruda el mejor DAE (el entrenado con gaussiano σ = 0,10) se acerca al filtro
-gaussiano (32,5 frente a 33,0 dB) y lo supera en SSIM (0,846 frente a 0,825). Pero el filtro se
-ajustó con capturas reales del campo de validación, y el DAE no. Con las capturas promediadas, el
-mejor DAE es el de Poisson peak = 50, el ruido sintético más débil, y aun así queda por debajo del
-filtro.
+así, con la captura cruda los mejores DAE, entrenados con ruido sintético débil, se acercan al
+filtro gaussiano (32,5 frente a 33,0 dB) y lo superan en SSIM (0,846 frente a 0,825). Pero el
+filtro se ajustó con capturas reales del campo de validación, y el DAE no. Con las capturas
+promediadas, los mejores siguen siendo los modelos de ruido débil (gaussiano σ = 0,05 o Poisson
+peak = 50), y aun así quedan por debajo del filtro. Cuál de ellos gana en cada nivel depende de
+diferencias de pocas décimas que varían entre ejecuciones (ver «Verificación de la
+reproducibilidad» en el README).
 
 **6. Costo computacional.** Con 1,96 millones de parámetros, la inferencia tarda 19,7 ms por
 imagen de 512 × 512 en una Tesla T4 y 1,3 s en CPU. Cada modelo se entrenó en unos 11 minutos.
