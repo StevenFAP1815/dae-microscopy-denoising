@@ -95,7 +95,7 @@ function caption(label, title) {
 }
 function note(text) {
   return new Paragraph({ spacing: { before: 60, after: 200 }, alignment: AlignmentType.JUSTIFIED,
-    children: [new TextRun({ text: "Nota. ", italics: true, size: 20 }), ...runs(text, { size: 20 })] });
+    children: [new TextRun({ text: "Nota. ", italics: true, size: 24 }), ...runs(text, { size: 24 })] });
 }
 function figure(file, title, noteText, widthCm = 16) {
   nFig += 1;
@@ -121,7 +121,7 @@ function table(title, header, rows, noteText, widths) {
       right: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" } },
     shading: isHead ? { type: ShadingType.CLEAR, color: "auto", fill: "E3EAF3" } : undefined,
     children: [new Paragraph({ alignment: i === 0 ? AlignmentType.LEFT : AlignmentType.CENTER,
-      keepNext: !last, children: [new TextRun({ text, bold: isHead || bold, size: 20 })] })],
+      keepNext: !last, children: [new TextRun({ text, bold: isHead || bold, size: 24 })] })],
   });
   return [
     ...caption(`Tabla ${nTab}`, title),
@@ -151,6 +151,10 @@ function metricRows(metric, d) {
   });
 }
 const realConds = ["real_raw", "real_avg2", "real_avg4", "real_avg8", "real_avg16"];
+// Espacio de no separación: Word no corta la línea en él. Así, en una columna estrecha,
+// «Poisson, peak = 50» se parte solo después de la coma y no entre «=» y «50».
+const NBSP = " ";
+const keepTogether = (label) => label.replace(/, (.*)$/, (_, rest) => ", " + rest.replaceAll(" ", NBSP));
 const realRows = realConds.map((c) => {
   const vals = METHODS.map((m) => Number(pick(real, c, m).psnr_mean));
   const best = Math.max(...vals.slice(1));
@@ -158,7 +162,7 @@ const realRows = realConds.map((c) => {
   return [COND[c], ...METHODS.map((m, i) => {
     const r = pick(real, c, m);
     return { t: `${num(r.psnr_mean)} / ${num(r.ssim_mean, 3)}`, b: i > 0 && vals[i] === best };
-  }), COND[dae.train_condition]];
+  }), keepTogether(COND[dae.train_condition])];
 });
 const ablRows = [...synthConds, ...realConds].map((c) => {
   const a = ablation.find((r) => r.condition === c && r.variant.startsWith("DAE L=32"));
@@ -299,7 +303,7 @@ const body = [
 
   H2("3.6 Ruido real del microscopio"),
   ...table("PSNR (dB) / SSIM con capturas reales de FMD en el campo de prueba", ["Nivel", "Ruidosa", "F. gaussiano", "F. mediana", "DAE", "Modelo DAE"],
-    realRows, "Media de 120 imágenes por nivel (12 configuraciones × 10 capturas). En negrita, el mayor PSNR entre los tres métodos de restauración. La última columna indica la condición de entrenamiento del modelo DAE con mayor PSNR en cada nivel.", [1700, 1300, 1450, 1450, 1300, TEXT_W - 1700 - 1300 - 1450 - 1450 - 1300]),
+    realRows, "Media de 120 imágenes por nivel (12 configuraciones × 10 capturas). En negrita, el mayor PSNR entre los tres métodos de restauración. La última columna indica la condición de entrenamiento del modelo DAE con mayor PSNR en cada nivel.", [1800, 1500, 1550, 1500, 1500, TEXT_W - 1800 - 1500 - 1550 - 1500 - 1500]),
   P("El filtro gaussiano obtuvo el mayor PSNR en los cinco niveles (Tabla 5). Con la captura cruda, el DAE obtuvo el mayor SSIM (0,846 frente a 0,825). La salida del DAE varió entre 32,50 y 34,54 dB mientras la entrada sin procesar varió entre 27,00 y 39,40 dB."),
 
   H2("3.7 Ablación del tamaño del cuello de botella"),
@@ -386,7 +390,7 @@ const doc = new Document({
     },
     footers: {
       default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER,
-        children: [new TextRun({ children: [PageNumber.CURRENT], size: 20 })] })] }),
+        children: [new TextRun({ children: [PageNumber.CURRENT], size: 24 })] })] }),
       first: new Footer({ children: [] }),
     },
     children: [...cover, ...body, ...refs],
