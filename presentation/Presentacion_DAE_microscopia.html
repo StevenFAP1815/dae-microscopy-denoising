@@ -134,6 +134,14 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 td.best{font-weight:750;background:var(--gold)!important}
 .refs{columns:2;column-gap:2.5vw;font-size:.5em;line-height:1.4}
 .refs p{max-width:none;padding-left:1.6em;text-indent:-1.6em;margin:0 0 .55em;break-inside:avoid;overflow-wrap:anywhere}
+/* código: bloque negro con la misma sombra amarilla que el diagrama; comentarios en gris, líneas clave en amarillo */
+pre{font-family:var(--mono);font-size:.47em;line-height:1.5;background:var(--ink);color:#EDEDED;padding:.9em 1.1em;border-radius:4px;margin:0;overflow:auto;max-height:68vh;white-space:pre-wrap;overflow-wrap:break-word;box-shadow:8px 8px 0 var(--gold)}
+pre code{background:none;padding:0;font-size:inherit;color:inherit}
+pre .c{color:#9A9A9A}pre .y{color:var(--gold)}
+.codehead{font-size:.5em;font-weight:750;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .4em}
+/* ecuaciones: tipografía matemática dentro de tarjetas */
+.eq{font-family:"Cambria Math","Cambria","STIX Two Math","Times New Roman",serif;font-size:1.12em;line-height:1.45;margin:.15em 0;max-width:none}
+.eq i{font-style:italic}
 </style>
 </head>
 <body>
@@ -215,6 +223,50 @@ td.best{font-weight:750;background:var(--gold)!important}
   </div>
 </section>
 
+<!-- ===================================================== 03 · METODOLOGÍA: CÓDIGO DEL MODELO -->
+<section class="slide">
+  <div class="eyebrow">03 · Metodología</div>
+  <h2>El modelo en código: <span class="hl">codificador, cuello y decodificador</span></h2>
+  <div class="cols wl">
+<pre><code><span class="y">class ConvBlock(nn.Sequential):</span>         <span class="c"># 2 × (conv 3×3 → BN → ReLU)</span>
+    def __init__(self, c_in, c_out):
+        super().__init__(
+            nn.Conv2d(c_in, c_out, 3, padding=1, bias=False),
+            nn.BatchNorm2d(c_out), nn.ReLU(inplace=True),
+            nn.Conv2d(c_out, c_out, 3, padding=1, bias=False),
+            nn.BatchNorm2d(c_out), nn.ReLU(inplace=True))
+
+<span class="y">class ConvDAE(nn.Module):</span>
+    def __init__(self, base_channels=32, depth=3, latent_channels=32):
+        ch = [base_channels * 2**i for i in range(depth + 1)]  <span class="c"># [32, 64, 128, 256]</span>
+        enc = [ConvBlock(1, ch[0])]
+        for c_in, c_out in zip(ch[:-1], ch[1:]):
+            enc += [nn.Conv2d(c_in, c_in, 3, stride=2, padding=1),  <span class="c"># ↓2</span>
+                    nn.BatchNorm2d(c_in), nn.ReLU(), ConvBlock(c_in, c_out)]
+        self.encoder = nn.Sequential(*enc)
+        L = latent_channels                    <span class="c"># cuello de botella</span>
+        <span class="y">self.to_latent   = nn.Sequential(nn.Conv2d(ch[-1], L, 1), nn.ReLU())</span>
+        self.from_latent = nn.Sequential(nn.Conv2d(L, ch[-1], 1), nn.ReLU())
+        dec = []
+        for c_in, c_out in zip(ch[:0:-1], ch[-2::-1]):
+            dec += [nn.Upsample(scale_factor=2, mode="bilinear"),    <span class="c"># ↑2</span>
+                    ConvBlock(c_in, c_out)]
+        self.decoder = nn.Sequential(*dec)
+        self.head = nn.Conv2d(ch[0], 1, 1)                          <span class="c"># salida lineal</span>
+
+    def forward(self, x):
+        <span class="y">z = self.to_latent(self.encoder(x))</span>            <span class="c"># código z: 32 × 16 × 16</span>
+        <span class="y">return self.head(self.decoder(self.from_latent(z)))</span>  <span class="c"># sin atajos</span></code></pre>
+    <ul class="small">
+      <li><b>Codificador</b>: cuatro bloques de dos convoluciones 3 × 3; entre ellos, una convolución de <b>paso 2</b> reduce la resolución a la mitad y se duplican los canales.</li>
+      <li><b>Cuello</b>: una convolución 1 × 1 pasa de 256 a 32 canales. El código z tiene 8192 valores frente a 16&nbsp;384 píxeles: razón 0,5.</li>
+      <li><b>Decodificador</b>: interpolación bilineal ×2 y convoluciones, sin artefactos de tablero de ajedrez.</li>
+      <li><code>forward</code> no tiene conexiones de salto: toda la salida sale de z. En total, <b>1 964 833 parámetros</b>.</li>
+    </ul>
+  </div>
+  <p class="src">Extracto simplificado de <code>src/dae_microscopy/model.py</code>; en el original, la reducción usa <code>bias=False</code> y la ampliación <code>align_corners=False</code>.</p>
+</section>
+
 <!-- ===================================================== 03 · METODOLOGÍA: PROTOCOLO -->
 <section class="slide">
   <div class="eyebrow">03 · Metodología</div>
@@ -225,6 +277,124 @@ td.best{font-weight:750;background:var(--gold)!important}
     <div class="concept c2"><h3>Entrenamiento</h3><p>MSE, Adam (1 × 10⁻³, coseno), <b>4000 pasos</b> de 64 parches de 128 × 128, ruido nuevo en cada paso, precisión mixta, semilla 42.</p></div>
     <div class="concept"><h3>Comparación</h3><p>Filtros gaussiano y de mediana con el parámetro que <b>maximiza el PSNR en validación</b>. Métricas: PSNR y SSIM (Wang et al., 2004).</p></div>
   </div>
+</section>
+
+<!-- ===================================================== 03 · METODOLOGÍA: HIPERPARÁMETROS Y RUIDO -->
+<section class="slide">
+  <div class="eyebrow">03 · Metodología</div>
+  <h2>Hiperparámetros y ruido: <span class="hl">un archivo controla el experimento</span></h2>
+  <div class="cols">
+    <div>
+      <p class="codehead">configs/default.yaml</p>
+<pre><code>seed: 42
+data:
+  patch_size: 128        <span class="c"># parches de 128 × 128</span>
+  test_fov: 19           <span class="c"># campo de prueba oficial de FMD</span>
+  val_fov: 20            <span class="c"># campo de validación</span>
+model:
+  base_channels: 32      <span class="c"># se duplican al bajar de escala</span>
+  depth: 3               <span class="c"># reducción 2³ = 8 por lado</span>
+  <span class="y">latent_channels: 32    # razón de compresión 0,5</span>
+train:
+  batch_size: 64
+  steps: 4000
+  learning_rate: 1.0e-3  <span class="c"># Adam con decaimiento coseno</span>
+  eval_every: 250        <span class="c"># validación cada 250 pasos</span>
+  amp: true              <span class="c"># precisión mixta en GPU</span>
+noise_conditions:        <span class="c"># un modelo por condición</span>
+  - {kind: gaussian, level: 0.05}   <span class="c"># también 0.10 y 0.20</span>
+  - {kind: poisson,  level: 50}     <span class="c"># también 20 y 5</span></code></pre>
+    </div>
+    <div>
+      <p class="codehead">src/dae_microscopy/noise.py</p>
+<pre><code>def add_gaussian_noise(clean, sigma, generator):
+    noise = torch.randn(clean.shape, generator=generator,
+                        device=clean.device)
+    <span class="y">return clean + sigma * noise</span>     <span class="c"># N(0, σ²), sin recortar</span>
+
+def add_poisson_noise(clean, peak, generator):
+    <span class="y">photons = torch.poisson(clean.clamp(min=0) * peak,</span>
+                            generator=generator)
+    <span class="y">return photons / peak</span>            <span class="c"># menos fotones → más ruido</span></code></pre>
+      <ul class="small" style="margin-top:1.2em">
+        <li>Ningún valor está escrito en el código: cambiar un experimento es cambiar <b>una línea del YAML</b>. La ablación solo cambia <code>latent_channels: 64</code>.</li>
+        <li>El ruido se genera <b>en la GPU</b> con un generador con semilla: la validación y la prueba ven siempre el mismo ruido.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 03 · METODOLOGÍA: BUCLE DE ENTRENAMIENTO -->
+<section class="slide">
+  <div class="eyebrow">03 · Metodología</div>
+  <h2>Entrenamiento: <span class="hl">ruido nuevo</span> en cada paso</h2>
+  <div class="cols wl">
+<pre><code>model = ConvDAE(32, 3, 32).to(device)
+optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
+scheduler = CosineAnnealingLR(optimizer, T_max=4000)
+scaler = torch.amp.GradScaler("cuda")
+loss_fn = nn.MSELoss()
+
+for step in range(1, 4001):
+    clean = sampler.sample(64, generator)              <span class="c"># 64 parches limpios x</span>
+    <span class="y">noisy = apply_noise(clean, condition, generator)</span>   <span class="c"># corrupción nueva x̃</span>
+    optimizer.zero_grad(set_to_none=True)
+    with torch.autocast("cuda", dtype=torch.float16):
+        <span class="y">pred = model(noisy)</span>                            <span class="c"># x̂ = g(h(x̃))</span>
+    <span class="y">loss = loss_fn(pred.float(), clean)</span>                <span class="c"># MSE(x̂, x) en float32</span>
+    scaler.scale(loss).backward()                      <span class="c"># retropropagación</span>
+    scaler.step(optimizer); scaler.update(); scheduler.step()
+
+    if step % 250 == 0:
+        val_loss = validate(model, val_noisy, val_clean)
+        if val_loss &lt; best_val:                         <span class="c"># se guarda el mejor,</span>
+            best_val = val_loss                        <span class="c"># no el último</span>
+            save_checkpoint(model, "best.pt")</code></pre>
+    <ul class="small">
+      <li>La red recibe la imagen <b>ruidosa</b> pero se compara con la <b>limpia</b>: copiar la entrada ya no reduce el error.</li>
+      <li>El ruido cambia en cada paso: la red nunca ve dos veces la misma entrada y <b>no puede memorizar</b> el ruido.</li>
+      <li>Precisión mixta: convoluciones en float16 y pérdida en float32; <code>GradScaler</code> evita que los gradientes pequeños se anulen.</li>
+      <li>4000 pasos × 64 parches a unos 396 parches/s: <b>unos 11 minutos</b> por modelo en una GPU T4.</li>
+    </ul>
+  </div>
+  <p class="src">Extracto simplificado de <code>src/dae_microscopy/train.py</code> (función <code>train_model</code>).</p>
+</section>
+
+<!-- ===================================================== 04 · RESULTADOS: CURVAS DE ENTRENAMIENTO -->
+<section class="slide">
+  <div class="eyebrow">04 · Resultados</div>
+  <h2>El entrenamiento <span class="hl">converge</span> en 4000 pasos</h2>
+  <div class="diagram" data-anim="curvas">
+    <div class="svgwrap" data-svg></div>
+    <div class="cap" data-cap></div>
+    <div class="dctl"><button data-act="play">Pausa</button><button data-act="step">Paso</button><button data-act="reset">Reiniciar</button><span class="sep"></span><button data-ruido="g" class="on">Ruido gaussiano</button><button data-ruido="p">Ruido de Poisson</button><span class="muted">PSNR en 256 parches fijos de validación, registrado cada 250 pasos</span></div>
+  </div>
+  <p class="src">Datos medidos: <code>outputs/runs/*/history.csv</code>. Se conserva el peso con menor error de validación.</p>
+</section>
+
+<!-- ===================================================== 04 · RESULTADOS: MÉTRICAS -->
+<section class="slide">
+  <div class="eyebrow">04 · Resultados</div>
+  <h2>Dos métricas, <span class="hl">la misma conclusión</span></h2>
+  <div class="diagram" data-anim="metricas">
+    <div class="svgwrap" data-svg></div>
+    <div class="cap" data-cap></div>
+    <div class="dctl"><button data-act="play">Pausa</button><button data-act="step">Paso</button><button data-act="reset">Reiniciar</button><span class="sep"></span><button data-met="ssim" class="on">SSIM</button><button data-met="psnr">PSNR (dB)</button><span class="muted">media de 12 imágenes de prueba (campo 19); cada DAE probado con su propia condición</span></div>
+  </div>
+  <p class="src"><b>PSNR</b>: error por píxel en escala logarítmica (+3 dB = la mitad de error). <b>SSIM</b>: parecido de luminancia, contraste y estructura entre −1 y 1 (Wang et al., 2004). Datos: <code>table_main_synthetic.csv</code>.</p>
+</section>
+
+<!-- ===================================================== 04 · RESULTADOS: ECUACIONES -->
+<section class="slide">
+  <div class="eyebrow">04 · Resultados</div>
+  <h2>Las ecuaciones que <span class="hl">explican</span> estos resultados</h2>
+  <div class="concepts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="concept c4"><h3>Corrupción</h3><p class="eq"><i>x̃</i> = <i>x</i> + σ<i>ε</i>,&nbsp; <i>ε</i> ∼ 𝒩(0, 1)&nbsp;&nbsp;·&nbsp;&nbsp;<i>x̃</i> = Poisson(<i>p·x</i>) / <i>p</i></p><p>Cada paso genera un <i>x̃</i> nuevo a partir de la imagen limpia <i>x</i>. Con Poisson, la relación señal-ruido en el máximo es √<i>p</i>: con <i>p</i> = 5, solo 2,2.</p></div>
+    <div class="concept"><h3>Codificar y decodificar</h3><p class="eq"><i>z</i> = <i>h</i><sub>ψ</sub>(<i>x̃</i>) ∈ ℝ<sup>32×16×16</sup>,&nbsp;&nbsp; <i>x̂</i> = <i>g</i><sub>φ</sub>(<i>z</i>)</p><p>El código <i>z</i> tiene la mitad de valores que la imagen (razón <i>L</i>/4<sup>depth</sup> = 32/64 = 0,5): la red no puede copiar la entrada.</p></div>
+    <div class="concept c3"><h3>Pérdida del DAE</h3><p class="eq">ℒ(θ) = <span style="white-space:nowrap">(1/<i>N</i>) Σ<sub><i>i</i></sub> ‖<i>g</i><sub>φ</sub>(<i>h</i><sub>ψ</sub>(<i>x̃</i><sub><i>i</i></sub>)) − <i>x</i><sub><i>i</i></sub>‖²</span></p><p>Se compara con la imagen <b>limpia</b>, no con la entrada. Su óptimo es la media 𝔼[<i>x</i> | <i>x̃</i>]: por eso el detalle incierto se promedia y aparece el techo de unos 34,5 dB.</p></div>
+    <div class="concept c2"><h3>Métricas</h3><p class="eq" style="color:#fff">PSNR = 10 log<sub>10</sub>(1 / MSE)</p><p class="eq" style="color:#fff;font-size:.95em">SSIM = (2μ<sub><i>x</i></sub>μ<sub><i>x̂</i></sub> + <i>C</i><sub>1</sub>)(2σ<sub><i>xx̂</i></sub> + <i>C</i><sub>2</sub>) / ((μ<sub><i>x</i></sub>² + μ<sub><i>x̂</i></sub>² + <i>C</i><sub>1</sub>)(σ<sub><i>x</i></sub>² + σ<sub><i>x̂</i></sub>² + <i>C</i><sub>2</sub>))</p><p>Minimizar el MSE es <b>maximizar el PSNR</b>. SSIM compara medias, varianzas y covarianza en ventanas de 7 × 7.</p></div>
+  </div>
+  <p class="src">Vincent et al. (2008) para el criterio DAE; Wang et al. (2004) para SSIM. MSE: error cuadrático medio, con imágenes normalizadas a [0, 1].</p>
 </section>
 
 <!-- ===================================================== 04 · RESULTADOS: SINTÉTICO -->
@@ -428,6 +598,98 @@ ANIM.dae = (root) => {
     cap.innerHTML = caps()[k];
   }, 2200);
   modes(root, 'modo', (m) => { L = +m; svg = null; st.goto(5); });
+  return st;
+};
+
+// ---------------------------------------------------------------- utilidades de las gráficas de resultados
+const clearNode = (n) => { while (n.firstChild) n.removeChild(n.firstChild); };
+const dec = (x, d) => x.toFixed(d).replace('.', ',');   // coma decimal, como en el resto de la presentación
+// marcador por serie: la forma distingue las series sin depender del color
+function marker(g, kind, x, y, col) {
+  if (kind === 'c') add(g, 'circle', { cx: x, cy: y, r: 5, fill: '#fff', stroke: col, 'stroke-width': 2.5 });
+  if (kind === 's') add(g, 'rect', { x: x - 5, y: y - 5, width: 10, height: 10, fill: col });
+  if (kind === 't') add(g, 'path', { d: `M${x},${y - 7} l7,12 l-14,0 z`, fill: col });
+}
+
+// ---------------------------------------------------------------- curvas de entrenamiento (datos reales de history.csv)
+ANIM.curvas = (root) => {
+  const cap = root.querySelector('[data-cap]');
+  const svg = svgIn(root, '0 0 1000 330', 'PSNR de validación frente al paso de entrenamiento para los tres niveles de un tipo de ruido');
+  const steps = [...Array(16)].map((_, i) => 250 * (i + 1));
+  const D = {
+    g: [{ n: 'σ = 0,05', v: [28.94, 29.46, 31.91, 31.78, 32.53, 33.09, 32.95, 33.51, 33.63, 33.72, 33.93, 34.12, 33.57, 34.14, 34.21, 34.19], mse: [26.30, 3.92] },
+      { n: 'σ = 0,10', v: [26.49, 30.56, 31.23, 31.75, 32.16, 32.05, 31.25, 32.38, 32.96, 33.13, 33.23, 32.97, 33.05, 33.26, 33.36, 33.34], mse: [27.59, 4.78] },
+      { n: 'σ = 0,20', v: [28.85, 29.73, 30.52, 28.92, 30.6, 31.12, 29.79, 31.24, 31.57, 31.57, 31.44, 31.67, 31.68, 31.74, 31.79, 31.79], mse: [28.08, 6.83] }],
+    p: [{ n: 'peak = 50', v: [30.26, 30.6, 31.86, 32.02, 32.2, 32.69, 31.36, 31.53, 32.42, 32.95, 31.75, 33.41, 33.39, 34.05, 34.01, 34.07], mse: [24.18, 4.30] },
+      { n: 'peak = 20', v: [26.11, 31.15, 31.78, 31.43, 32.34, 32.56, 32.74, 30.37, 31.94, 33.25, 33.18, 33.22, 32.76, 33.54, 33.54, 33.56], mse: [24.34, 4.75] },
+      { n: 'peak = 5', v: [28.34, 29.63, 26.62, 31.2, 30.53, 31.52, 27.87, 30.55, 30.71, 31.86, 30.85, 31.81, 31.61, 31.99, 31.96, 32.0], mse: [26.41, 6.74] }] };
+  const STY = [{ col: C.gray, dash: '7 5', mk: 'c' }, { col: C.blue, dash: '', mk: 's' }, { col: C.ink, dash: '', mk: 't' }];
+  const x0 = 80, y0 = 20, w = 740, h = 250, ymin = 26, ymax = 35;
+  const X = (s) => x0 + s / 4000 * w, Y = (v) => y0 + h - (v - ymin) / (ymax - ymin) * h;
+  add(svg, 'line', { x1: x0, y1: y0 + h, x2: x0 + w, y2: y0 + h, stroke: C.ink, 'stroke-width': 1.5 });
+  add(svg, 'line', { x1: x0, y1: y0, x2: x0, y2: y0 + h, stroke: C.ink, 'stroke-width': 1.5 });
+  [27, 29, 31, 33, 35].forEach(v => { add(svg, 'line', { x1: x0, y1: Y(v), x2: x0 + w, y2: Y(v), stroke: '#E3E3E3' }); add(svg, 'text', { x: x0 - 10, y: Y(v) + 5, 'font-size': 13, 'text-anchor': 'end', fill: C.muted }, String(v)); });
+  [0, 1000, 2000, 3000, 4000].forEach(v => add(svg, 'text', { ...mid, x: X(v), y: y0 + h + 22, 'font-size': 13, fill: C.muted }, String(v)));
+  add(svg, 'text', { class: 'hd', x: x0 + 8, y: y0 + 14, 'font-size': 14 }, 'PSNR de validación (dB)');
+  add(svg, 'text', { class: 'hd', x: x0 + w, y: y0 + h + 44, 'font-size': 14, 'text-anchor': 'end' }, 'paso de entrenamiento');
+  const g = add(svg, 'g', {});
+  let tipo = 'g';
+  const st = stepper(root, 20, (k) => {
+    const n = Math.min(k + 1, 16), S = D[tipo];
+    clearNode(g);
+    S.forEach((s, j) => {
+      const sty = STY[j], pts = s.v.slice(0, n);
+      add(g, 'path', { d: pts.map((v, i) => `${i ? 'L' : 'M'}${X(steps[i])},${Y(v)}`).join(' '), fill: 'none', stroke: sty.col, 'stroke-width': 2.5, 'stroke-dasharray': sty.dash });
+      pts.forEach((v, i) => marker(g, sty.mk, X(steps[i]), Y(v), sty.col));
+      const last = pts[pts.length - 1];
+      marker(g, sty.mk, x0 + w + 22, Y(last), sty.col);
+      add(g, 'text', { x: x0 + w + 34, y: Y(last) + 5, 'font-size': 14 }, `${s.n}: ${dec(last, 2)}`);
+    });
+    const i = n - 1;
+    cap.innerHTML = n < 16
+      ? `paso ${steps[i]} de 4000 · PSNR de validación: ${S.map(s => `${s.n} → <b>${dec(s.v[i], 2)} dB</b>`).join(' · ')}\nLas caídas puntuales vienen de la variación entre lotes mientras la tasa de aprendizaje es alta; el decaimiento coseno las suaviza al final.`
+      : `paso 4000 · error de entrenamiento (MSE × 10⁻⁴), del primer registro al último: ${S.map(s => `${s.n} ${dec(s.mse[0], 1)} → <b>${dec(s.mse[1], 1)}</b>`).join(' · ')}\nLas tres curvas se aplanan: <i>más ruido, techo más bajo</i>. Entre los pasos 3000 y 4000 todavía se ganan entre 0,07 y 0,66 dB.`;
+  }, 650);
+  modes(root, 'ruido', (m) => { tipo = m; st.restart(); });
+  return st;
+};
+
+// ---------------------------------------------------------------- métricas por condición: ruidosa, mejor filtro y DAE
+ANIM.metricas = (root) => {
+  const cap = root.querySelector('[data-cap]');
+  const svg = svgIn(root, '0 0 1000 330', 'Barras agrupadas por condición de ruido con la métrica de la imagen ruidosa, el filtro gaussiano y el DAE');
+  const N = ['σ 0,05', 'σ 0,10', 'σ 0,20', 'peak 50', 'peak 20', 'peak 5'];
+  const M = {
+    ssim: { v: [[0.437, 0.202, 0.074, 0.512, 0.319, 0.118], [0.874, 0.806, 0.741, 0.880, 0.851, 0.807], [0.880, 0.859, 0.822, 0.878, 0.868, 0.833]], min: 0, max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], d: 3, lbl: 'SSIM' },
+    psnr: { v: [[26.79, 21.47, 16.17, 27.12, 23.17, 17.26], [34.80, 32.44, 30.19, 35.16, 33.48, 30.95], [34.84, 33.70, 32.04, 34.57, 33.85, 32.11]], min: 10, max: 40, ticks: [10, 20, 30, 40], d: 1, lbl: 'PSNR (dB)' } };
+  const SER = [{ n: 'Ruidosa', fill: '#D9D9D9', stroke: C.gray }, { n: 'Filtro gaussiano', fill: C.blue, stroke: C.blue }, { n: 'DAE', fill: C.gold, stroke: C.ink }];
+  const x0 = 80, y0 = 40, w = 880, h = 230, gw = w / 6, bw = 38;
+  const g = add(svg, 'g', {});
+  let met = 'ssim';
+  const st = stepper(root, 5, (k) => {
+    const s = Math.min(k, 2), m = M[met], Y = (v) => y0 + h - (v - m.min) / (m.max - m.min) * h;
+    clearNode(g);
+    m.ticks.forEach(t => { add(g, 'line', { x1: x0, y1: Y(t), x2: x0 + w, y2: Y(t), stroke: '#E3E3E3' }); add(g, 'text', { x: x0 - 10, y: Y(t) + 5, 'font-size': 13, 'text-anchor': 'end', fill: C.muted }, met === 'ssim' ? dec(t, 2) : String(t)); });
+    add(g, 'line', { x1: x0, y1: y0 + h, x2: x0 + w, y2: y0 + h, stroke: C.ink, 'stroke-width': 1.5 });
+    add(g, 'text', { class: 'hd', x: x0, y: y0 - 18, 'font-size': 14 }, m.lbl);
+    SER.forEach((sr, j) => { add(g, 'rect', { x: 500 + j * 170, y: 8, width: 16, height: 16, fill: sr.fill, stroke: sr.stroke, 'stroke-width': 2, opacity: j <= s ? 1 : 0.25 }); add(g, 'text', { x: 522 + j * 170, y: 21, 'font-size': 13, opacity: j <= s ? 1 : 0.4 }, sr.n); });
+    N.forEach((name, c) => {
+      const gx = x0 + c * gw + (gw - 3 * bw - 8) / 2;
+      add(g, 'text', { ...mid, x: x0 + c * gw + gw / 2, y: y0 + h + 22, 'font-size': 13 }, name);
+      for (let j = 0; j <= s; j++) {
+        const v = m.v[j][c], bx = gx + j * (bw + 4), top = Y(Math.max(v, m.min));
+        add(g, 'rect', { x: bx, y: top, width: bw, height: y0 + h - top, fill: SER[j].fill, stroke: SER[j].stroke, 'stroke-width': 1.5 });
+        add(g, 'text', { ...mid, x: bx + bw / 2, y: top - 5, 'font-size': 11, 'font-weight': j === 2 ? 700 : 400 }, dec(v, m.d));
+      }
+    });
+    const best = m.v[2].map((v, c) => v - m.v[1][c]);
+    const T = [
+      `<b>Entrada ruidosa</b>: ${met === 'ssim' ? 'SSIM de 0,074 a 0,512' : 'de 16,2 a 27,1 dB'}. Cuanto más fuerte el ruido, más baja la barra.`,
+      `El <b>filtro gaussiano</b> (el mejor de los dos filtros en las seis condiciones) recupera gran parte de la estructura.`,
+      `El <b>DAE</b> gana al filtro en ${best.filter(d => d > 0).length} de 6 condiciones; la mayor ventaja está con ruido fuerte (σ 0,20: ${met === 'ssim' ? '+0,081 de SSIM' : '+1,85 dB'}).`];
+    cap.innerHTML = `serie ${s + 1} de 3 · ${T[s]}\n` + (s < 2 ? 'Las barras de cada grupo comparan los métodos sobre las mismas 12 imágenes.' : `Con poco ruido (σ 0,05, peak 50) las dos barras casi coinciden: ahí el DAE ${met === 'ssim' ? 'empata' : 'empata o pierde hasta 0,59 dB'}.`);
+  }, 2200);
+  modes(root, 'met', (m) => { met = m; st.restart(); });
   return st;
 };
 
