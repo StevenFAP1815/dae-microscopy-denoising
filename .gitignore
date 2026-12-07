@@ -23,6 +23,9 @@ outputs/checkpoints/
 # Paquetes de resultados descargados de Colab (su contenido se versiona en outputs/)
 *.zip
 
+# Presentación técnica ampliada: se mantiene solo en local
+presentation/Presentacion_DAE_microscopia_tecnica.html
+
 # Sistema operativo y editores
 .DS_Store
 Thumbs.db
